@@ -1,0 +1,6 @@
+output/
+.Rhistory
+.RData
+.Rproj.user/
+~$*.xlsx
+.DS_Store

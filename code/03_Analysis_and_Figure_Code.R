@@ -8,7 +8,7 @@
 #   output  folder where results are written
 #
 # Intensity = (1 + E_S7)^CT_S7 / (1 + E_18S)^CT_18S, analysed as log10(intensity + 1).
-# Line labels: fitness-workbook "B" = line D, Melanized = B, Non-melanized = C.
+# Colony names as in the workbooks and manuscript: Founder colony, Line A-D, MFS (MFS+/MFS-), RI (RI+/RI-).
 
 packages <- c("readxl", "dplyr", "tidyr", "ggplot2", "purrr", "survival",
               "patchwork", "lme4", "lmerTest", "car", "emmeans")
@@ -34,10 +34,10 @@ choose_workbook <- function(label, filename_pattern) {
 }
 
 if (selection_mode) {
-  F_COLONY <- choose_workbook("clean colony screening", "colony.*clean.*\\.xlsx$")
-  F_MAIN   <- choose_workbook("cleaned fitness", "fitness.*(final|cleaned).*\\.xlsx$")
-  F_CROSS  <- choose_workbook("recalculated crossing intensity", "crossing.*intensity.*\\.xlsx$")
-  F_MATE   <- choose_workbook("mated/unmated assay", "mated.*unmated.*\\.xlsx$")
+  F_COLONY <- choose_workbook("clean colony screening", "colony.*\\.xlsx$")
+  F_MAIN   <- choose_workbook("cleaned fitness", "fitness.*\\.xlsx$")
+  F_CROSS  <- choose_workbook("recalculated crossing intensity", "crossing.*\\.xlsx$")
+  F_MATE   <- choose_workbook("mated/unmated assay", "mating.*\\.xlsx$")
   DATA_DIR <- dirname(F_COLONY)
 } else {
   DATA_DIR <- if (length(args) >= 1L && nzchar(args[1])) args[1] else
@@ -70,10 +70,10 @@ find_book <- function(pattern, what) {
 }
 
 if (!selection_mode) {
-  F_COLONY <- find_book("colony.*clean.*\\.xlsx$",      "colony screening")
-  F_MAIN   <- find_book("Fitness.*(final|cleaned).*\\.xlsx$", "fitness")
-  F_CROSS  <- find_book("crossing.*intensity.*\\.xlsx$", "crossing intensity")
-  F_MATE   <- find_book("mated.*unmated.*\\.xlsx$",     "mating")
+  F_COLONY <- find_book("colony.*\\.xlsx$",      "colony screening")
+  F_MAIN   <- find_book("fitness.*\\.xlsx$", "fitness")
+  F_CROSS  <- find_book("crossing.*\\.xlsx$", "crossing intensity")
+  F_MATE   <- find_book("mating.*\\.xlsx$",     "mating")
 }
 
 FIGURE_DIR <- if (length(args) >= 2L && nzchar(args[2])) args[2] else
@@ -140,7 +140,7 @@ read_sheet <- function(file, sheet, skip = 0) {
   names(x) <- trimws(gsub("[[:space:]]+", " ", names(x)))
   names(x) <- make.unique(names(x))
   if (identical(file, fitness_file)) {
-    zero_columns <- intersect(c("No.of pupae", "No.of dead larvae", "Dead pupae",
+    zero_columns <- intersect(c("Pupation", "No.of dead larvae", "Dead pupae",
                                 "Missing", "Escapees"), names(x))
     for (nm in zero_columns) x[[nm]][is.na(x[[nm]])] <- "0"
   }
@@ -153,7 +153,7 @@ raw_colony <- raw_colony %>%
          as.numeric(Genaration) >= 1, as.numeric(Genaration) <= 32)
 colony <- raw_colony %>%
   transmute(
-    id = `Sample ID`, strain = as.character(Strain), group = as.character(Group),
+    id = as.character(dplyr::row_number()), strain = as.character(Strain), group = as.character(Group),
     cage_number = as.character(`Cage No.`),
     generation_original = as.numeric(Genaration),
     positive = as.numeric(`MB Status(NEG 0,POS 1)`),
@@ -161,19 +161,19 @@ colony <- raw_colony %>%
     cqS7 = as.numeric(`S7 CT`), effS7 = as.numeric(`S7 Eff`),
     sex = factor(ifelse(as.numeric(`Sex(F 0,M 1)`) == 0, "Female", "Male")),
     line = case_when(
-      grepl("Non.melanized", Strain, ignore.case = TRUE) ~ "C",
-      grepl("Melanized", Strain, ignore.case = TRUE) ~ "B",
-      grepl("Main", Strain) ~ "Main",
-      grepl("Col A", Strain) ~ "A",
-      grepl("Col B", Strain) ~ "D",
-      grepl("Splitting", Strain) ~ "Splitting",
-      grepl("Crossing", Strain) ~ "Crossing",
+      Strain == "Founder colony" ~ "Founder",
+      Strain == "Line A" ~ "A",
+      Strain == "Line B" ~ "B",
+      Strain == "Line C" ~ "C",
+      Strain == "Line D" ~ "D",
+      Strain == "MFS" ~ "MFS",
+      Strain == "RI" ~ "RI",
       TRUE ~ NA_character_
     )
   ) %>%
   filter(group == "MB+", positive %in% c(0, 1), !is.na(line)) %>%
   mutate(
-    line = factor(line, levels = c("Main", "A", "B", "C", "D", "Splitting", "Crossing")),
+    line = factor(line, levels = c("Founder", "A", "B", "C", "D", "MFS", "RI")),
     generation = generation_original,
     generation_label = as.character(generation_original)
   ) %>% add_density()
@@ -190,16 +190,25 @@ density <- colony %>% filter(positive == 1, is.finite(log_density), intensity > 
 
 print(summary(density$log_density))
 
-fitness_groups <- c("Crossing-", "Splitting-", "Crossing+", "Splitting+")
+summary_cells <- as.data.frame(read_excel(fitness_file, "Summary", col_names = FALSE,
+                                         col_types = "text"))
+num <- function(x) suppressWarnings(as.numeric(x))
+tray_larvae <- data.frame(Colony = trimws(summary_cells[[3]]), Replicate = trimws(summary_cells[[1]]),
+  Trays = trimws(summary_cells[[4]]), larvae_set = num(summary_cells[[5]])) %>%
+  filter(Replicate %in% c("1", "2"), is.finite(larvae_set)) %>% distinct()
+stopifnot(!anyDuplicated(tray_larvae[c("Colony", "Replicate", "Trays")]))
+
+fitness_groups <- c("RI-", "MFS-", "RI+", "MFS+")
 larvae <- read_sheet(fitness_file, "Larval dvpt") %>%
   filter(Colony %in% fitness_groups) %>%
+  left_join(tray_larvae, by = c("Colony", "Replicate", "Trays")) %>%
   mutate(Colony = factor(Colony, levels = fitness_groups),
-         design = factor(ifelse(grepl("Crossing", Colony), "Crossing", "Splitting")),
-         mb = factor(ifelse(as.character(Colony) %in% c("Crossing-", "Splitting-"), "MB-", "MB+"), levels = c("MB-", "MB+")),
+         design = factor(ifelse(grepl("^RI", Colony), "RI", "MFS")),
+         mb = factor(ifelse(as.character(Colony) %in% c("RI-", "MFS-"), "MB-", "MB+"), levels = c("MB-", "MB+")),
          replicate = factor(Replicate),
          day = suppressWarnings(as.numeric(`Pupation day`)),
-         pupae_count = as.numeric(`No.of pupae`),
-         initial_larvae = as.numeric(`Initial larval density`),
+         pupae_count = as.numeric(Pupation),
+         initial_larvae = larvae_set,
          pupated = as.integer(pupae_count > 0),
          unit = interaction(Colony, replicate, Trays, drop = TRUE))
 development <- larvae %>% filter(pupated == 1, day > 0) %>%
@@ -225,10 +234,10 @@ print(development %>% count(Colony, replicate, unit))
 print(pupation)
 
 adult_all <- read_sheet(fitness_file, "Adult mortality") %>%
-  filter(Colony %in% c(fitness_groups, "A", "B", "Melanized", "Non-melanized", "Non melanized")) %>%
+  filter(Colony %in% c(fitness_groups, "Line A", "Line B", "Line C", "Line D")) %>%
   mutate(Colony = factor(Colony),
-         design = factor(ifelse(grepl("Crossing", Colony), "Crossing", "Splitting")),
-         mb = factor(ifelse(as.character(Colony) %in% c("Crossing-", "Splitting-"), "MB-", "MB+"), levels = c("MB-", "MB+")),
+         design = factor(ifelse(grepl("^RI", Colony), "RI", "MFS")),
+         mb = factor(ifelse(as.character(Colony) %in% c("RI-", "MFS-"), "MB-", "MB+"), levels = c("MB-", "MB+")),
          replicate = factor(Replicate), cage = interaction(Colony, Replicate, `Cage ID`, drop = TRUE),
          time = as.numeric(`Adult day of death`),
          event = 1 - as.numeric(`Censored(alive=1, dead=0)`),
@@ -261,19 +270,13 @@ print(table(adult$sex, adult$event))
 print(count(adult, Colony, replicate))
 
 wing_all <- read_sheet(fitness_file, "Winglength(F1)") %>%
-  mutate(Colony = case_when(trimws(Colony) == "Melanized" ~ "B",
-                            trimws(Colony) %in% c("Non-melanized", "Non melanized") ~ "C",
-                            trimws(Colony) == "B" ~ "D",
-                            TRUE ~ trimws(Colony)), wing = as.numeric(`Average wing length`)) %>%
+  mutate(Colony = sub("^Line ", "", trimws(Colony)), wing = as.numeric(`Average wing length`)) %>%
   filter(is.finite(wing), wing > 0)
 wing <- wing_all %>% filter(Colony %in% fitness_groups) %>%
   mutate(Colony = factor(Colony, levels = fitness_groups),
-         design = factor(ifelse(grepl("Crossing", Colony), "Crossing", "Splitting")),
+         design = factor(ifelse(grepl("^RI", Colony), "RI", "MFS")),
          mb = factor(ifelse(grepl("\\+$", Colony), "MB+", "MB-"), levels = c("MB-", "MB+")))
 
-summary_cells <- as.data.frame(read_excel(fitness_file, "Summary", col_names = FALSE,
-                                         col_types = "text"))
-num <- function(x) suppressWarnings(as.numeric(x))
 eggs_rep1 <- data.frame(Colony = trimws(summary_cells[[3]]),
   replicate = num(summary_cells[[1]]), eggs = num(summary_cells[[9]]),
   females = num(summary_cells[[11]])) %>%
@@ -287,15 +290,15 @@ ends <- which(seq_len(nrow(summary_cells)) > h & trimws(summary_cells[[1]]) == "
 e <- if (length(ends)) min(ends) else nrow(summary_cells) + 1L
 z <- summary_cells[seq.int(h + 1L, e - 1L), ]
 eggs_rep2 <- data.frame(Colony = trimws(z[[3]]), replicate = z[[1]],
-  cage = trimws(z[[9]]), eggs = num(z[[10]]), females = num(z[[12]])) %>%
+  cage = trimws(z[[9]]), eggs = num(z[[10]]), females = num(z[[14]])) %>%
   tidyr::fill(Colony, replicate, .direction = "down") %>%
   filter(num(replicate) == 2, Colony %in% fitness_groups, !is.na(cage), cage != "",
          is.finite(eggs), eggs >= 0, is.finite(females), females > 0) %>%
   mutate(replicate = "2", source = "recorded cage")
 eggs <- bind_rows(eggs_rep1, eggs_rep2) %>%
   mutate(Colony = factor(Colony, levels = fitness_groups), replicate = factor(replicate),
-    design = factor(ifelse(grepl("Crossing", Colony), "Crossing", "Splitting")),
-    mb = factor(ifelse(as.character(Colony) %in% c("Crossing-", "Splitting-"), "MB-", "MB+"), levels = c("MB-", "MB+")),
+    design = factor(ifelse(grepl("^RI", Colony), "RI", "MFS")),
+    mb = factor(ifelse(as.character(Colony) %in% c("RI-", "MFS-"), "MB-", "MB+"), levels = c("MB-", "MB+")),
     rate = eggs/females)
 stopifnot(nrow(eggs_rep1) == 4, nrow(eggs_rep2) == 8)
 egg_replicate_rates <- eggs %>% group_by(Colony, design, mb, replicate) %>%
@@ -309,8 +312,8 @@ if (file.exists(egg_cage_file)) {
   q <- q %>% filter(Colony %in% fitness_groups, replicate %in% c("1", "2")) %>%
     mutate(eggs = num(eggs), females = num(females),
       Colony = factor(Colony, levels = fitness_groups), replicate = factor(replicate),
-      design = factor(ifelse(grepl("Crossing", Colony), "Crossing", "Splitting")),
-      mb = factor(ifelse(as.character(Colony) %in% c("Crossing-", "Splitting-"), "MB-", "MB+"), levels = c("MB-", "MB+")),
+      design = factor(ifelse(grepl("^RI", Colony), "RI", "MFS")),
+      mb = factor(ifelse(as.character(Colony) %in% c("RI-", "MFS-"), "MB-", "MB+"), levels = c("MB-", "MB+")),
       cage_id = interaction(Colony, replicate, cage, drop = TRUE))
   stopifnot(nrow(q) > 0, !anyNA(q), all(q$cage != ""),
     all(q$eggs >= 0 & q$eggs == floor(q$eggs)), all(q$females > 0),
@@ -327,12 +330,10 @@ if (file.exists(egg_cage_file)) {
 print(egg_replicate_rates)
 
 screen <- read_sheet(fitness_file, "Screening results") %>%
-  transmute(id = `Sample ID`,
-            Colony = case_when(trimws(Colony) == "Melanized" ~ "B",
-                               trimws(Colony) %in% c("Non-melanized", "Non melanized") ~ "C",
-                               trimws(Colony) == "B" ~ "D", TRUE ~ trimws(Colony)),
+  transmute(id = as.character(dplyr::row_number()),
+            Colony = sub("^Line ", "", trimws(Colony)),
             sex = factor(tolower(trimws(Sex))), state = tolower(trimws(`Dead/Alive`)),
-            positive = as.numeric(`MB status(Positive=1,Negative=0)`),
+            positive = as.numeric(trimws(`Real MB status`) == "Positive"),
             day = as.numeric(`Day of death`),
             cq18 = as.numeric(`18S Cq`), eff18 = as.numeric(`18S Efficiency`),
             cqS7 = as.numeric(`S7 Cq`), effS7 = as.numeric(`S7 Efficiency`)) %>%
@@ -426,10 +427,10 @@ print(summary(emtrends(models$Prevalence, ~ 1, var = "generation_c"), infer = c(
 # ---- 05. Colony Density: Segmented Rise-Then-Plateau Primary Fit ----
 UNSELECTED_DENSITY_LABELS <- c("Founder colony", "Line A", "Line B", "Line C", "Line D")
 plateau_input <- density %>%
-  filter(sex == "Female", line %in% c("Main", "A", "B", "C", "D"),
+  filter(sex == "Female", line %in% c("Founder", "A", "B", "C", "D"),
          generation >= 1, generation <= 30, generation != 31,
          cq18 <= 28, cqS7 <= 28, is.finite(log_density)) %>%
-  mutate(label = case_when(line == "Main" ~ "Founder colony",
+  mutate(label = case_when(line == "Founder" ~ "Founder colony",
                            line == "A" ~ "Line A", line == "B" ~ "Line B",
                            line == "C" ~ "Line C", line == "D" ~ "Line D"),
          g = ifelse(generation >= 26, 30, generation)) %>%
@@ -721,7 +722,7 @@ if (file.exists(matched_file)) {
   q <- q %>% filter(Colony %in% fitness_groups, replicate == "2") %>%
     mutate(across(all_of(c("positive", "log_density", "time", "event", "fed",
                           "baseline_density", "feeding_at_baseline")), num),
-      design = factor(ifelse(grepl("Crossing", Colony), "Crossing", "Splitting")),
+      design = factor(ifelse(grepl("^RI", Colony), "RI", "MFS")),
       cage_id = interaction(Colony, replicate, cage, drop = TRUE))
   stopifnot(nrow(q) > 0, !anyNA(q[required]), !any(q$cage == ""),
     !any(q$sample_id == ""), !anyDuplicated(q[c("Colony", "replicate", "cage", "sample_id")]),
@@ -906,9 +907,9 @@ newc <- function(k1, n1, k2, n2) {
     hi = unname(p1 - p2 + sqrt((a["hi"] - p1)^2 + (p2 - b["lo"])^2)))
 }
 pct <- function(k, n) sprintf("%d/%d = %.1f%%", k, n, 100 * k / n)
-LINE_LAB2 <- c(A = "A", B = "B", C = "C", D = "D", `Crossing+` = "RI+", `Crossing-` = "RI\u2212", `Splitting+` = "MFS+", `Splitting-` = "MFS\u2212")
-LINE_LAB <- c(A = "A", B = "D", Melanized = "B", `Non-melanized` = "C", `Non melanized` = "C",
-              `Crossing+` = "RI+", `Crossing-` = "RI\u2212", `Splitting+` = "MFS+", `Splitting-` = "MFS\u2212")
+LINE_LAB2 <- c(A = "A", B = "B", C = "C", D = "D", `RI+` = "RI+", `RI-` = "RI\u2212", `MFS+` = "MFS+", `MFS-` = "MFS\u2212")
+LINE_LAB <- c(`Line A` = "A", `Line B` = "B", `Line C` = "C", `Line D` = "D",
+              `RI+` = "RI+", `RI-` = "RI\u2212", `MFS+` = "MFS+", `MFS-` = "MFS\u2212")
 OUT_DIR <- FIGURE_DIR
 
 # ---- A. Prevalence (Fig. 2A, Table S1) ----
@@ -921,7 +922,7 @@ emit("A_pop_LR", "population: chi2(%d) = %.2f, p = %s", lrP["line", "Df"], lrP["
 bg <- coef(models$Prevalence)["generation_c"]; cg <- confint.default(models$Prevalence)["generation_c", ]
 emit("A_gen_slope", "log-odds %+.5f per generation (SE %.5f; 95%% CI %.4f to %.4f); OR %.4f (%.4f-%.4f)",
      bg, sqrt(vcov(models$Prevalence)["generation_c", "generation_c"]), cg[1], cg[2], exp(bg), exp(cg[1]), exp(cg[2]))
-LN <- c(Main = "Founder", A = "A", B = "B", C = "C", D = "D", Splitting = "MFS+", Crossing = "RI+")
+LN <- c(Founder = "Founder", A = "A", B = "B", C = "C", D = "D", MFS = "MFS+", RI = "RI+")
 emm_prev <- emmeans(models$Prevalence, ~ line, at = list(generation_c = 0))
 adj <- as.data.frame(summary(emm_prev, type = "response"))
 emit("A_adj_prev", "%s", paste(sprintf("%s %.1f%% (%.1f-%.1f)", LN[as.character(adj$line)],
@@ -934,7 +935,7 @@ write.csv(S1, file.path(OUT_DIR, "Table S1.csv"), row.names = FALSE)
 for (i in seq_len(nrow(S1)))
   emit(sprintf("S1_%02d", i), "%s: OR %.2f (%.2f-%.2f), Tukey p = %s", S1$Contrast[i], S1$Odds_ratio[i],
        S1$CI_low[i], S1$CI_high[i], fpv(S1$Tukey_p[i]))
-fo <- colony %>% filter(line == "Main")
+fo <- colony %>% filter(line == "Founder")
 g1 <- fo %>% filter(generation == 1); g32 <- fo %>% filter(generation == 32)
 emit("A_founder_g1", "generation 1: %s", pct(sum(g1$positive), nrow(g1)))
 emit("A_founder_g32", "generation 32: %s", pct(sum(g32$positive), nrow(g32)))
@@ -1027,7 +1028,8 @@ emit("D_pup_sd", "sd(tray) = %.2f; singular = %s", attr(VarCorr(models$Pupation)
 emit("D_pup_n", "%d larvae set up in %d trays", sum(pupation$n), nrow(pupation))
 lv <- read_excel(fitness_file, sheet = "Larval dvpt", guess_max = 100000, na = c("", "NA", "N/A", "#N/A")) %>%
   mutate(Colony = trimws(Colony), line = LINE_LAB[Colony], rep = as.character(Replicate), tray = as.character(Trays),
-         set = as.numeric(`Initial larval density`), pup = as.numeric(`No.of pupae`)) %>%
+         pup = as.numeric(Pupation)) %>%
+  left_join(tray_larvae %>% rename(rep = Replicate, tray = Trays, set = larvae_set), by = c("Colony", "rep", "tray")) %>%
   filter(!is.na(line)) %>% mutate(pup = ifelse(is.na(pup), 0, pup))
 S3 <- lv %>% group_by(line, rep, tray) %>% summarise(k = sum(pup), n = first(set), .groups = "drop")
 S3t <- S3 %>% group_by(line) %>% summarise(rep = "both", tray = "all", k = sum(k), n = sum(n), .groups = "drop")
@@ -1061,7 +1063,7 @@ emit("D_egg_fit", "eggs per female, replicate-2 cages (n = %d, %d residual df): 
      sm$fstatistic[2], em$df.residual, sm$fstatistic[1], fpe(pf(sm$fstatistic[1], sm$fstatistic[2], em$df.residual, lower.tail = FALSE)))
 em2 <- lm(rate ~ mb * design, data = e2); a2 <- car::Anova(em2, type = 3)
 emit("D_egg_int", "with interaction (%d residual df): MB p = %s, design p = %s, MB x design p = %s", em2$df.residual, fpe(a2["mb", "Pr(>F)"]), fpe(a2["design", "Pr(>F)"]), fpe(a2["mb:design", "Pr(>F)"]))
-ed <- e2 %>% mutate(mbplus = as.numeric(mb == "MB+"), ri = as.numeric(design == "Crossing"))
+ed <- e2 %>% mutate(mbplus = as.numeric(mb == "MB+"), ri = as.numeric(design == "RI"))
 emt <- lm(rate ~ mbplus + ri, data = ed); emc <- confint(emt); ems <- summary(emt)$coefficients
 emit("D_egg_mb", "MB+ vs MB-: %+.2f eggs per female (SE %.2f; 95%% CI %.2f to %.2f), p = %s", ems[2, 1], ems[2, 2], emc[2, 1], emc[2, 2], fpe(ems[2, 4]))
 emd <- ems
@@ -1079,7 +1081,7 @@ emit("D_wing_fit", "%d wings (%s); R2 = %.3f, F(%d,%d) = %.2f, p = %s", nrow(win
 emit("D_wing_int", "design x MB: F(1,%d) = %.2f, p = %s", models$Wing$df.residual, wa["design:mb", "F value"], fpe(wa["design:mb", "Pr(>F)"]))
 wc <- as.data.frame(summary(pairs(emmeans(models$Wing, ~ mb | design), adjust = "none"), by = NULL, adjust = "holm", infer = c(TRUE, TRUE)))
 for (i in seq_len(nrow(wc))) emit(paste0("D_wing_", wc$design[i]), "%s, MB+ minus MB-: %+.3f mm (95%% CI %+.3f to %+.3f), Holm p = %s", wc$design[i], -wc$estimate[i], -ucl(wc)[i], -lcl(wc)[i], fpe(wc$p.value[i]))
-emit("D_wing_int_est", "interaction contrast (MB effect in RI minus in MFS): %+.3f mm", -(wc$estimate[wc$design == "Crossing"] - wc$estimate[wc$design == "Splitting"]))
+emit("D_wing_int_est", "interaction contrast (MB effect in RI minus in MFS): %+.3f mm", -(wc$estimate[wc$design == "RI"] - wc$estimate[wc$design == "MFS"]))
 
 # ---- E. Survival (Fig. 3E, 3F) ----
 cat("\n--- E. Survival (Fig. 3E, 3F) ---\n")
@@ -1152,7 +1154,7 @@ for (i in seq_len(nrow(S6))) emit(paste0("S6g_", i), "%s: dev %.1f (%.2f-%.2f); 
 
 # ---- F. Intensity by sex at the day-17 census (Fig. 3G) ----
 cat("\n--- F. Intensity by sex at the day-17 census (Fig. 3G) ---\n")
-MBPLUS6 <- c("A", "B", "C", "D", "Crossing+", "Splitting+")
+MBPLUS6 <- c("A", "B", "C", "D", "RI+", "MFS+")
 d17 <- screen %>% filter(state == "alive", positive == 1, is.finite(log_density), Colony %in% MBPLUS6)
 d17$sex <- factor(d17$sex, levels = c("female", "male"))
 emit("G_n", "%d infected mosquitoes from %d MB-positive colonies at the day-17 census (%d females, %d males)", nrow(d17), n_distinct(d17$Colony), sum(d17$sex == "female"), sum(d17$sex == "male"))
@@ -1318,18 +1320,18 @@ local({
 
   LINES <- tibble::tribble(
     ~strain,            ~label,             ~colour,
-    "1. Main",          "Founder\ncolony",  "#B03A2E",
-    "2. Col A",         "Line A",           "#1F77B4",
-    "6. Melanized",     "Line B",           "#2E9D8E",
-    "7. Non-melanized", "Line C",           "#7F8C8D",
-    "3. Col B",         "Line D",           "#C2558C",
-    "4. Splitting",     "MFS+",             "#8E6BBF",
-    "5. Crossing",      "RI+",              "#E08A2E"
+    "Founder colony",   "Founder\ncolony",  "#B03A2E",
+    "Line A",           "Line A",           "#1F77B4",
+    "Line B",           "Line B",           "#2E9D8E",
+    "Line C",           "Line C",           "#7F8C8D",
+    "Line D",           "Line D",           "#C2558C",
+    "MFS",              "MFS+",             "#8E6BBF",
+    "RI",               "RI+",              "#E08A2E"
   ) |> mutate(x = row_number() - 1)
   
   SISTER   <- c("MFS+" = "MFS-", "RI+" = "RI-")
   SELECTED <- c("MFS+", "RI+")
-  SELECTED_STRAINS <- c("4. Splitting", "5. Crossing")
+  SELECTED_STRAINS <- c("MFS", "RI")
   
   COLW <- 1.0; ROWH <- 1.0; BW <- 0.78; BH <- 0.62
 
@@ -1354,16 +1356,16 @@ local({
   firsts <- tab |> group_by(label) |> slice_min(g, n = 1) |> ungroup()
   lasts  <- tab |> group_by(label) |> slice_max(g, n = 1) |> ungroup()
   
-  derived <- raw |>
-    rename(g = Genaration, gr = `Genaration.Restart`) |>
-    mutate(g  = suppressWarnings(as.numeric(g)),
-           gr = suppressWarnings(as.numeric(gr))) |>
-    filter(!is.na(g), !is.na(gr), Strain %in% LINES$strain) |>
-    mutate(start = g - gr + 1) |>
-    count(Strain, start) |>
-    group_by(Strain) |>
-    slice_max(n, n = 1, with_ties = FALSE) |>
-    ungroup() |>
+  derived <- tibble::tribble(
+    ~Strain,          ~start,
+    "Founder colony",  1,
+    "Line A",         14,
+    "Line B",         24,
+    "Line C",         17,
+    "Line D",         17,
+    "MFS",            22,
+    "RI",             26
+  ) |>
     inner_join(LINES, by = c("Strain" = "strain")) |>
     transmute(label, x, colour, g = start)
   derived <- bind_rows(derived,
@@ -1478,17 +1480,17 @@ local({
   
   LINES <- tibble::tribble(
     ~strain,            ~label,            ~colour,
-    "1. Main",          "Founder colony",  "#B03A2E",
-    "2. Col A",         "Line A",          "#1F77B4",
-    "6. Melanized",     "Line B",          "#2E9D8E",
-    "7. Non-melanized", "Line C",          "#7F8C8D",
-    "3. Col B",         "Line D",          "#C2558C",
-    "4. Splitting",     "MFS+",            "#8E6BBF",
-    "5. Crossing",      "RI+",             "#E08A2E"
+    "Founder colony",   "Founder colony",  "#B03A2E",
+    "Line A",           "Line A",          "#1F77B4",
+    "Line B",           "Line B",          "#2E9D8E",
+    "Line C",           "Line C",          "#7F8C8D",
+    "Line D",           "Line D",          "#C2558C",
+    "MFS",              "MFS+",            "#8E6BBF",
+    "RI",               "RI+",             "#E08A2E"
   )
   SHOW             <- c("Founder colony", "MFS+", "RI+")
   UNSELECTED       <- c("Founder colony", "Line A", "Line B", "Line C", "Line D")
-  SELECTED_STRAINS <- c("4. Splitting", "5. Crossing")
+  SELECTED_STRAINS <- c("MFS", "RI")
   AVGCOL  <- "#1a1a1a"
   SEXCOL  <- c(Female = "#2B2B2B", Male = "#9A9A9A")
   POOLCOL <- "#17557A"
@@ -1744,9 +1746,9 @@ local({
            "MB+\nA\u2013D" = "#7F8C8D")
   PAL_MB   <- c("MB+" = "#17557A", "MB−" = "#9DBDD0")
   PAL_SEX  <- c("Female" = "#B5B5B5", "Male" = "#DCDCDC")
-  RN_COL   <- c("A" = "A", "B" = "D", "Melanized" = "B", "Non-melanized" = "C",
-                "Crossing+" = "Crossing+", "Splitting+" = "Splitting+")
-  MBPLUS   <- c("A", "B", "C", "D", "Crossing+", "Splitting+")
+  RN_COL   <- c("Line A" = "A", "Line B" = "B", "Line C" = "C", "Line D" = "D",
+                "RI+" = "RI+", "MFS+" = "MFS+")
+  MBPLUS   <- c("A", "B", "C", "D", "RI+", "MFS+")
   LTY_FEED <- c("Fed" = "solid",   "Unfed"    = "22")
   LTY_MB   <- c("MB+" = "solid",   "MB−" = "42")
   CURVES <- c("F:  fed, MB+"   = "#3E4A47",
@@ -1800,10 +1802,10 @@ local({
   }
   
   UNSEL <- "MB+\nA\u2013D"
-  SIS <- c("Crossing-" = "RI\u2212",  "Splitting-" = "MFS\u2212",
-           "Crossing+" = "RI+",       "Splitting+" = "MFS+",
-           "A" = UNSEL, "B" = UNSEL,
-           "Melanized" = UNSEL, "Non-melanized" = UNSEL)
+  SIS <- c("RI-" = "RI\u2212",  "MFS-" = "MFS\u2212",
+           "RI+" = "RI+",       "MFS+" = "MFS+",
+           "Line A" = UNSEL, "Line B" = UNSEL,
+           "Line C" = UNSEL, "Line D" = UNSEL)
   as_grp <- function(x) factor(unname(SIS[trimws(x)]), levels = ORDER)
 
   larv <- read_excel(F_MAIN, sheet = "Larval dvpt", guess_max = 100000, na = c("", "NA", "N/A", "#N/A")) %>%
@@ -1817,7 +1819,7 @@ local({
     filter(trimws(Colony) %in% names(SIS), !is.na(day), !is.na(cens),
            day >= 0, day <= 60) %>%
     mutate(grp   = as_grp(Colony),
-           mb    = ifelse(trimws(Colony) %in% c("Crossing-", "Splitting-"), "MB−", "MB+"),
+           mb    = ifelse(trimws(Colony) %in% c("RI-", "MFS-"), "MB−", "MB+"),
            event = as.integer(cens == 0),
            cage  = sub("[AB]$", "", as.character(cage_raw)))
   
@@ -1829,8 +1831,8 @@ local({
            logd = ifelse(is.finite(.lr) & as.numeric(`18S Cq`) > 0 & as.numeric(`S7 Cq`) > 0,
                          (pmax(.lr, 0) + log1p(exp(-abs(.lr)))) / log(10), NA_real_)) %>%
     rename(dday = `Day of death`, state = `Dead/Alive`,
-           pos = `MB status(Positive=1,Negative=0)`) %>%
-    mutate(across(c(dday, pos), as.numeric))
+           pos = `Real MB status`) %>%
+    mutate(dday = as.numeric(dday), pos = as.numeric(trimws(pos) == "Positive"))
   sum_raw <- read_excel(F_MAIN, sheet = "Summary", col_names = FALSE,
                         .name_repair = "minimal")
   as_num <- function(x) suppressWarnings(as.numeric(x))
@@ -1850,7 +1852,8 @@ local({
     mutate(rep = 1, cagekey = "1", grp = as_grp(colony),
            per_female = eggs / females)
   
-  eggs_r2 <- sum_raw[31:44, c(1, 3, 9, 10, 12)]
+  h2 <- which(trimws(as.character(sum_raw[[1]])) == "Replicate" & trimws(as.character(sum_raw[[9]])) == "Cage")
+  eggs_r2 <- sum_raw[seq.int(h2 + 1L, nrow(sum_raw)), c(1, 3, 9, 10, 14)]
   names(eggs_r2) <- c("rep", "colony", "cage", "eggs", "females")
   eggs_r2 <- eggs_r2 %>%
     mutate(
@@ -1891,10 +1894,11 @@ local({
          y = "Development time (days)") +
     theme_fig()
 
-  larv <- larv %>% mutate(pupated = ifelse(is.na(`No.of pupae`), 0L,
-                                           pmin(as.integer(`No.of pupae`), 1L)))
+  larv <- larv %>% mutate(pupated = ifelse(is.na(Pupation), 0L, pmin(as.integer(Pupation), 1L))) %>%
+    mutate(Colony = trimws(Colony), Replicate = as.character(Replicate), Trays = trimws(as.character(Trays))) %>%
+    left_join(tray_larvae, by = c("Colony", "Replicate", "Trays"))
   pupU <- larv %>% group_by(grp, unit) %>%
-    summarise(pupae = sum(pupated), start = max(`Initial larval density`),
+    summarise(pupae = sum(pupated), start = max(larvae_set),
               .groups = "drop") %>%
     mutate(rate = pupae / start)
   pupB <- pupU %>% group_by(grp) %>%
@@ -1937,16 +1941,16 @@ local({
     day = as.numeric(day), cens = as.numeric(cens), event = as.integer(cens == 0),
     Replicate = as.character(Replicate), sex = as.numeric(sex),
     line_label = case_when(
-      trimws(as.character(Colony)) == "A" ~ "A",
-      trimws(as.character(Colony)) == "B" ~ "D",
-      trimws(as.character(Colony)) == "Melanized" ~ "B",
-      trimws(as.character(Colony)) %in% c("Non-melanized", "Non melanized") ~ "C",
-      trimws(as.character(Colony)) == "Crossing+" ~ "RI+",
-      trimws(as.character(Colony)) == "Crossing-" ~ "RI−",
-      trimws(as.character(Colony)) == "Splitting+" ~ "MFS+",
-      trimws(as.character(Colony)) == "Splitting-" ~ "MFS−",
+      trimws(as.character(Colony)) == "Line A" ~ "A",
+      trimws(as.character(Colony)) == "Line B" ~ "B",
+      trimws(as.character(Colony)) == "Line C" ~ "C",
+      trimws(as.character(Colony)) == "Line D" ~ "D",
+      trimws(as.character(Colony)) == "RI+" ~ "RI+",
+      trimws(as.character(Colony)) == "RI-" ~ "RI−",
+      trimws(as.character(Colony)) == "MFS+" ~ "MFS+",
+      trimws(as.character(Colony)) == "MFS-" ~ "MFS−",
       TRUE ~ NA_character_),
-    mb = ifelse(trimws(as.character(Colony)) %in% c("Crossing-", "Splitting-"), "MB−", "MB+")) %>%
+    mb = ifelse(trimws(as.character(Colony)) %in% c("RI-", "MFS-"), "MB−", "MB+")) %>%
     filter(!is.na(line_label), day > 0, day <= 60, sex == 0, cens %in% c(0,1),
            is.na(suppressWarnings(as.numeric(Escapees))) | suppressWarnings(as.numeric(Escapees)) == 0)
   mort <- mort %>% filter(day > 0)
@@ -1965,14 +1969,14 @@ local({
     theme_fig(base = 10)
 
   feed_src <- mort %>% filter(Replicate == "2", sex == 0,
-                           trimws(as.character(Colony)) %in% c("Crossing+", "Crossing-", "Splitting+", "Splitting-")) %>%
+                           trimws(as.character(Colony)) %in% c("RI+", "RI-", "MFS+", "MFS-")) %>%
     mutate(feed_recorded = tolower(trimws(as.character(`BF status`))),
            cage_key = paste(trimws(as.character(Colony)), as.character(cage_raw)))
   cage_feed_tab <- feed_src %>% filter(feed_recorded %in% c("fed", "unfed")) %>%
     count(cage_key, feed_recorded) %>% group_by(cage_key) %>% slice_max(n, n = 1, with_ties = FALSE) %>%
     ungroup() %>% transmute(cage_key, cage_feed = feed_recorded)
   feedF <- feed_src %>% inner_join(cage_feed_tab, by = "cage_key") %>%
-    mutate(mb = ifelse(trimws(as.character(Colony)) %in% c("Crossing-", "Splitting-"), "MB−", "MB+"))
+    mutate(mb = ifelse(trimws(as.character(Colony)) %in% c("RI-", "MFS-"), "MB−", "MB+"))
   survF <- feedF %>% group_by(mb, cage_feed) %>%
     group_modify(~km_df(.x$day, .x$event, paste(.y$mb, .y$cage_feed))) %>% ungroup() %>%
     rename(feed = cage_feed) %>%
@@ -2059,7 +2063,7 @@ local({
     hits[which.max(file.mtime(hits))]
   }
 
-  if (!selection_mode) F_CROSS <- pick_book("^crossing.*intensity.*\\.xlsx$", "crossing intensity")
+  if (!selection_mode) F_CROSS <- pick_book("^crossing.*\\.xlsx$", "crossing intensity")
 
   pick_sheet <- function(path, patterns, what) {
     sh <- readxl::excel_sheets(path)
@@ -2072,7 +2076,7 @@ local({
   }
   CROSS_SHEET <- c("^intensity recalculated$", "^crossing density$", "intensity")
 
-  if (!selection_mode) F_MATE  <- pick_book("mated.*unmated.*\\.xlsx$", "mating assay")
+  if (!selection_mode) F_MATE  <- pick_book("mating.*\\.xlsx$", "mating assay")
 
   FCOL <- "#B03A2E"
   MCOL <- "#1F77B4"
@@ -2197,7 +2201,7 @@ local({
       positive = suppressWarnings(as.numeric(`MB Status(NEG 0,POS 1)`)),
       sexcode = suppressWarnings(as.numeric(`Sex(F 0,M 1)`))
     ) %>%
-    filter(strain == "1. Main", group == "MB+", sexcode == 0,
+    filter(strain == "Founder colony", group == "MB+", sexcode == 0,
            generation >= 1, generation <= 32,
            positive %in% c(0, 1), is.finite(generation))
 

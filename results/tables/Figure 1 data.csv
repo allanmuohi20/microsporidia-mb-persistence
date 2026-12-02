@@ -1,0 +1,115 @@
+"Strain","g","screened","positive","prev","label","colour","x"
+"Founder colony",1,149,24,0.161073825503356,"Founder
+colony","#B03A2E",0
+"Founder colony",2,460,103,0.223913043478261,"Founder
+colony","#B03A2E",0
+"Founder colony",3,574,283,0.493031358885017,"Founder
+colony","#B03A2E",0
+"Founder colony",4,598,339,0.566889632107023,"Founder
+colony","#B03A2E",0
+"Founder colony",5,652,335,0.513803680981595,"Founder
+colony","#B03A2E",0
+"Founder colony",6,355,80,0.225352112676056,"Founder
+colony","#B03A2E",0
+"Founder colony",7,606,280,0.462046204620462,"Founder
+colony","#B03A2E",0
+"Founder colony",8,460,259,0.56304347826087,"Founder
+colony","#B03A2E",0
+"Founder colony",9,420,258,0.614285714285714,"Founder
+colony","#B03A2E",0
+"Founder colony",10,332,226,0.680722891566265,"Founder
+colony","#B03A2E",0
+"Founder colony",11,280,133,0.475,"Founder
+colony","#B03A2E",0
+"Founder colony",12,280,209,0.746428571428571,"Founder
+colony","#B03A2E",0
+"Founder colony",13,280,209,0.746428571428571,"Founder
+colony","#B03A2E",0
+"Founder colony",14,280,167,0.596428571428571,"Founder
+colony","#B03A2E",0
+"Founder colony",15,280,163,0.582142857142857,"Founder
+colony","#B03A2E",0
+"Founder colony",16,280,181,0.646428571428571,"Founder
+colony","#B03A2E",0
+"Founder colony",17,280,201,0.717857142857143,"Founder
+colony","#B03A2E",0
+"Founder colony",18,280,245,0.875,"Founder
+colony","#B03A2E",0
+"Founder colony",19,280,205,0.732142857142857,"Founder
+colony","#B03A2E",0
+"Founder colony",20,280,237,0.846428571428571,"Founder
+colony","#B03A2E",0
+"Founder colony",21,280,200,0.714285714285714,"Founder
+colony","#B03A2E",0
+"Founder colony",22,280,154,0.55,"Founder
+colony","#B03A2E",0
+"Founder colony",23,280,195,0.696428571428571,"Founder
+colony","#B03A2E",0
+"Founder colony",24,280,234,0.835714285714286,"Founder
+colony","#B03A2E",0
+"Founder colony",25,280,233,0.832142857142857,"Founder
+colony","#B03A2E",0
+"Founder colony",26,280,219,0.782142857142857,"Founder
+colony","#B03A2E",0
+"Founder colony",32,280,240,0.857142857142857,"Founder
+colony","#B03A2E",0
+"Line A",14,40,23,0.575,"Line A","#1F77B4",1
+"Line A",15,80,26,0.325,"Line A","#1F77B4",1
+"Line A",16,60,26,0.433333333333333,"Line A","#1F77B4",1
+"Line A",17,40,36,0.9,"Line A","#1F77B4",1
+"Line A",18,40,31,0.775,"Line A","#1F77B4",1
+"Line A",19,40,17,0.425,"Line A","#1F77B4",1
+"Line A",20,40,3,0.075,"Line A","#1F77B4",1
+"Line A",21,80,29,0.3625,"Line A","#1F77B4",1
+"Line A",22,80,13,0.1625,"Line A","#1F77B4",1
+"Line A",23,80,17,0.2125,"Line A","#1F77B4",1
+"Line A",24,40,16,0.4,"Line A","#1F77B4",1
+"Line A",25,40,16,0.4,"Line A","#1F77B4",1
+"Line A",26,40,7,0.175,"Line A","#1F77B4",1
+"Line A",27,40,13,0.325,"Line A","#1F77B4",1
+"Line A",28,40,10,0.25,"Line A","#1F77B4",1
+"Line A",31,149,125,0.838926174496644,"Line A","#1F77B4",1
+"Line B",24,40,32,0.8,"Line B","#2E9D8E",2
+"Line B",25,200,168,0.84,"Line B","#2E9D8E",2
+"Line B",26,120,57,0.475,"Line B","#2E9D8E",2
+"Line B",27,120,85,0.708333333333333,"Line B","#2E9D8E",2
+"Line B",31,129,123,0.953488372093023,"Line B","#2E9D8E",2
+"Line B",32,40,38,0.95,"Line B","#2E9D8E",2
+"Line B",36,40,25,0.625,"Line B","#2E9D8E",2
+"Line C",17,35,20,0.571428571428571,"Line C","#7F8C8D",3
+"Line C",21,40,14,0.35,"Line C","#7F8C8D",3
+"Line C",22,40,25,0.625,"Line C","#7F8C8D",3
+"Line C",23,40,24,0.6,"Line C","#7F8C8D",3
+"Line C",24,40,4,0.1,"Line C","#7F8C8D",3
+"Line C",25,40,13,0.325,"Line C","#7F8C8D",3
+"Line C",26,40,15,0.375,"Line C","#7F8C8D",3
+"Line C",27,40,23,0.575,"Line C","#7F8C8D",3
+"Line C",28,40,26,0.65,"Line C","#7F8C8D",3
+"Line C",29,40,6,0.15,"Line C","#7F8C8D",3
+"Line C",31,136,81,0.595588235294118,"Line C","#7F8C8D",3
+"Line C",36,40,21,0.525,"Line C","#7F8C8D",3
+"Line D",23,40,25,0.625,"Line D","#C2558C",4
+"Line D",24,40,15,0.375,"Line D","#C2558C",4
+"Line D",25,40,14,0.35,"Line D","#C2558C",4
+"Line D",26,40,16,0.4,"Line D","#C2558C",4
+"Line D",27,40,23,0.575,"Line D","#C2558C",4
+"Line D",28,40,28,0.7,"Line D","#C2558C",4
+"Line D",29,40,4,0.1,"Line D","#C2558C",4
+"Line D",31,136,99,0.727941176470588,"Line D","#C2558C",4
+"Line D",36,40,18,0.45,"Line D","#C2558C",4
+"MFS",22,46,17,0.369565217391304,"MFS+","#8E6BBF",5
+"MFS",23,60,44,0.733333333333333,"MFS+","#8E6BBF",5
+"MFS",24,38,37,0.973684210526316,"MFS+","#8E6BBF",5
+"MFS",25,23,15,0.652173913043478,"MFS+","#8E6BBF",5
+"MFS",26,40,26,0.65,"MFS+","#8E6BBF",5
+"MFS",27,40,25,0.625,"MFS+","#8E6BBF",5
+"MFS",32,40,40,1,"MFS+","#8E6BBF",5
+"MFS",34,40,39,0.975,"MFS+","#8E6BBF",5
+"RI",26,83,46,0.55421686746988,"RI+","#E08A2E",6
+"RI",27,40,27,0.675,"RI+","#E08A2E",6
+"RI",28,40,36,0.9,"RI+","#E08A2E",6
+"RI",29,40,27,0.675,"RI+","#E08A2E",6
+"RI",30,40,34,0.85,"RI+","#E08A2E",6
+"RI",31,134,113,0.843283582089552,"RI+","#E08A2E",6
+"RI",34,40,28,0.7,"RI+","#E08A2E",6
+"RI",36,40,36,0.9,"RI+","#E08A2E",6

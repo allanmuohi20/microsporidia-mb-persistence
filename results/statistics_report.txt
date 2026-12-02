@@ -1,0 +1,1721 @@
+
+MODEL DESIGN, MODEL SUMMARIES AND FURTHER TESTS
+      id               strain             group           cage_number       
+ Length:12555       Length:12555       Length:12555       Length:12555      
+ Class :character   Class :character   Class :character   Class :character  
+ Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+ generation_original    positive           cq18           eff18       
+ Min.   : 1.00       Min.   :0.0000   Min.   : 0.00   Min.   :0.0000  
+ 1st Qu.: 7.00       1st Qu.:0.0000   1st Qu.: 0.00   1st Qu.:0.0000  
+ Median :16.00       Median :1.0000   Median :15.85   Median :0.8623  
+ Mean   :15.87       Mean   :0.5962   Mean   :11.85   Mean   :0.5248  
+ 3rd Qu.:24.00       3rd Qu.:1.0000   3rd Qu.:21.10   3rd Qu.:0.9375  
+ Max.   :32.00       Max.   :1.0000   Max.   :32.08   Max.   :1.2523  
+                                      NA's   :714     NA's   :714     
+      cqS7           effS7            sex            line        generation   
+ Min.   : 0.00   Min.   :0.0000   Female:6289   Founder:9366   Min.   : 1.00  
+ 1st Qu.: 0.00   1st Qu.:0.0000   Male  :6174   A      : 929   1st Qu.: 7.00  
+ Median :21.91   Median :0.8340   NA's  :  92   B      : 649   Median :16.00  
+ Mean   :13.63   Mean   :0.5124                 C      : 531   Mean   :15.87  
+ 3rd Qu.:23.87   3rd Qu.:0.9233                 D      : 416   3rd Qu.:24.00  
+ Max.   :33.12   Max.   :1.0866                 MFS    : 287   Max.   :32.00  
+ NA's   :714     NA's   :714                    RI     : 377                  
+ generation_label   valid_qpcr        log_ratio          intensity       
+ Length:12555       Mode :logical   Min.   :-12.2417   Min.   :   0.000  
+ Class :character   FALSE:5812      1st Qu.:  0.0289   1st Qu.:   1.029  
+ Mode  :character   TRUE :6743      Median :  2.1688   Median :   8.748  
+                                    Mean   :  1.7694   Mean   :  69.943  
+                                    3rd Qu.:  3.7318   3rd Qu.:  41.756  
+                                    Max.   :  8.3446   Max.   :4207.532  
+                                    NA's   :5812       NA's   :5812      
+  log_density    
+ Min.   :0.0000  
+ 1st Qu.:0.3073  
+ Median :0.9889  
+ Mean   :1.0534  
+ 3rd Qu.:1.6310  
+ Max.   :3.6241  
+ NA's   :5812    
+     line    n
+1 Founder 9366
+2       A  929
+3       B  649
+4       C  531
+5       D  416
+6     MFS  287
+7      RI  377
+     Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
+0.0000161 0.5411626 1.1716452 1.1848849 1.7191497 3.6241307 
+   Colony replicate     unit   n
+1     RI-         1  RI-.1.1 300
+2     RI-         1  RI-.1.2 304
+3     RI-         2  RI-.2.2 781
+4    MFS-         1 MFS-.1.1 383
+5    MFS-         1 MFS-.1.2 387
+6    MFS-         2 MFS-.2.2 786
+7     RI+         1  RI+.1.1 397
+8     RI+         1  RI+.1.2 398
+9     RI+         2  RI+.2.2 766
+10   MFS+         1 MFS+.1.1 353
+11   MFS+         1 MFS+.1.2 389
+12   MFS+         2 MFS+.2.2 787
+# A tibble: 12 × 12
+   Colony design mb    replicate unit     n_initial_values     n pupated
+   <fct>  <fct>  <fct> <fct>     <fct>               <int> <dbl>   <dbl>
+ 1 RI-    RI     MB-   1         RI-.1.1                 1   400     300
+ 2 RI-    RI     MB-   1         RI-.1.2                 1   400     304
+ 3 RI-    RI     MB-   2         RI-.2.2                 1   800     781
+ 4 MFS-   MFS    MB-   1         MFS-.1.1                1   400     383
+ 5 MFS-   MFS    MB-   1         MFS-.1.2                1   400     387
+ 6 MFS-   MFS    MB-   2         MFS-.2.2                1   800     786
+ 7 RI+    RI     MB+   1         RI+.1.1                 1   400     397
+ 8 RI+    RI     MB+   1         RI+.1.2                 1   400     398
+ 9 RI+    RI     MB+   2         RI+.2.2                 1   800     766
+10 MFS+   MFS    MB+   1         MFS+.1.1                1   400     353
+11 MFS+   MFS    MB+   1         MFS+.1.2                1   400     389
+12 MFS+   MFS    MB+   2         MFS+.2.2                1   800     787
+# ℹ 4 more variables: observed_rows <int>, failed <dbl>, percent <dbl>,
+#   tray_id <fct>
+
+CAGE-LEVEL FEED STATUS AUDIT
+# A tibble: 2 × 5
+  Colony cage       feeding_status n_labelled discordant
+  <fct>  <fct>      <chr>               <int>      <int>
+1 MFS-   MFS-.2.C2A unfed                  63          1
+2 MFS-   MFS-.2.C2B fed                   114          2
+Panel F subset: 1313 females in 16 cages; events = 1313 ; censored = 0 
+        
+            1
+  Female 1313
+  Colony replicate   n
+1   MFS-         2 337
+2   MFS+         2 352
+3    RI-         2 315
+4    RI+         2 309
+# A tibble: 8 × 7
+  Colony design mb    replicate  eggs females  rate
+  <fct>  <fct>  <fct> <fct>     <dbl>   <dbl> <dbl>
+1 RI-    RI     MB-   1          3210     170 18.9 
+2 RI-    RI     MB-   2          2961     315  9.4 
+3 MFS-   MFS    MB-   1          2810     186 15.1 
+4 MFS-   MFS    MB-   2          3804     334 11.4 
+5 RI+    RI     MB+   1          3100     178 17.4 
+6 RI+    RI     MB+   2          3170     310 10.2 
+7 MFS+   MFS    MB+   1          2400     186 12.9 
+8 MFS+   MFS    MB+   2          1549     352  4.40
+
+ANALYSIS SUBSET COUNTS
+                              Analysis     N
+                     Colony prevalence 12555
+            Colony density and classes  5362
+                    Larval development  6031
+                        Pupation trays    12
+ Adult survival (all lines, both reps)  2394
+           Adult feeding (replicate 2)  1313
+                           Wing length   201
+                     Mating prevalence   264
+                        Mating density   148
+            Reciprocal-cross offspring   160
+
+DEVELOPMENT SUBSETS
+  Colony replicate   n
+1    RI-         1 604
+2    RI-         2 781
+3   MFS-         1 770
+4   MFS-         2 786
+5    RI+         1 795
+6    RI+         2 766
+7   MFS+         1 742
+8   MFS+         2 787
+
+ADULT SURVIVAL SUBSETS (PANEL E: BOTH REPLICATES; PANEL F: REPLICATE 2)
+  Colony replicate    sex   n
+1 Line A         2 Female 359
+2 Line C         2 Female 332
+3 Line D         2 Female 390
+4   MFS-         2 Female 337
+5   MFS+         2 Female 352
+6    RI-         2 Female 315
+7    RI+         2 Female 309
+
+EGG TOTALS BY REPLICATE
+# A tibble: 2 × 3
+  replicate  eggs females
+  <fct>     <dbl>   <dbl>
+1 1         11520     720
+2 2         11484    1311
+
+Call:
+glm(formula = positive ~ line + generation_c, family = binomial, 
+    data = colony)
+
+Coefficients:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -0.155310   0.042602  -3.646 0.000267 ***
+line1         0.864615   0.054095  15.983  < 2e-16 ***
+line2        -0.606277   0.067485  -8.984  < 2e-16 ***
+line3         0.524501   0.087745   5.978 2.27e-09 ***
+line4        -0.750416   0.082772  -9.066  < 2e-16 ***
+line5        -0.608236   0.091542  -6.644 3.05e-11 ***
+line6         0.325787   0.116319   2.801 0.005098 ** 
+generation_c  0.078169   0.002832  27.604  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 16937  on 12554  degrees of freedom
+Residual deviance: 15806  on 12547  degrees of freedom
+AIC: 15822
+
+Number of Fisher Scoring iterations: 4
+
+[1] 15822.03
+[1] 15881.53
+Analysis of Deviance Table (Type II tests)
+
+Response: positive
+             LR Chisq Df Pr(>Chisq)    
+line           599.46  6  < 2.2e-16 ***
+generation_c   850.48  1  < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ line     prob      SE  df asymp.LCL asymp.UCL
+ Founder 0.670 0.00564 Inf     0.659     0.681
+ A       0.318 0.01520 Inf     0.289     0.349
+ B       0.591 0.02400 Inf     0.544     0.637
+ C       0.288 0.01900 Inf     0.252     0.326
+ D       0.318 0.02260 Inf     0.275     0.364
+ MFS     0.543 0.03310 Inf     0.477     0.606
+ RI      0.524 0.03110 Inf     0.463     0.584
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast      odds.ratio     SE  df asymp.LCL asymp.UCL null z.ratio p.value
+ Founder / A        4.353 0.3390 Inf     3.460     5.477    1  18.889 <0.0001
+ Founder / B        1.405 0.1490 Inf     1.027     1.923    1   3.198  0.0234
+ Founder / C        5.028 0.5030 Inf     3.745     6.751    1  16.156 <0.0001
+ Founder / D        4.362 0.4860 Inf     3.141     6.057    1  13.223 <0.0001
+ Founder / MFS      1.714 0.2370 Inf     1.140     2.577    1   3.896  0.0019
+ Founder / RI       1.849 0.2420 Inf     1.257     2.720    1   4.694 <0.0001
+ A / B              0.323 0.0376 Inf     0.229     0.455    1  -9.698 <0.0001
+ A / C              1.155 0.1290 Inf     0.832     1.604    1   1.294  0.8549
+ A / D              1.002 0.1210 Inf     0.702     1.430    1   0.016  1.0000
+ A / MFS            0.394 0.0581 Inf     0.255     0.608    1  -6.321 <0.0001
+ A / RI             0.425 0.0587 Inf     0.283     0.638    1  -6.197 <0.0001
+ B / C              3.578 0.4620 Inf     2.446     5.235    1   9.882 <0.0001
+ B / D              3.104 0.4240 Inf     2.074     4.645    1   8.285 <0.0001
+ B / MFS            1.220 0.1970 Inf     0.758     1.963    1   1.231  0.8822
+ B / RI             1.316 0.2000 Inf     0.840     2.061    1   1.804  0.5456
+ C / D              0.867 0.1150 Inf     0.587     1.282    1  -1.073  0.9361
+ C / MFS            0.341 0.0538 Inf     0.214     0.543    1  -6.821 <0.0001
+ C / RI             0.368 0.0546 Inf     0.237     0.570    1  -6.739 <0.0001
+ D / MFS            0.393 0.0645 Inf     0.242     0.638    1  -5.686 <0.0001
+ D / RI             0.424 0.0657 Inf     0.268     0.670    1  -5.535 <0.0001
+ MFS / RI           1.079 0.1910 Inf     0.639     1.820    1   0.427  0.9995
+
+Confidence level used: 0.95 
+Conf-level adjustment: tukey method for comparing a family of 7 estimates 
+Intervals are back-transformed from the log odds ratio scale 
+P value adjustment: tukey method for comparing a family of 7 estimates 
+Tests are performed on the log odds ratio scale 
+ 1       generation_c.trend      SE  df asymp.LCL asymp.UCL z.ratio p.value
+ overall             0.0782 0.00283 Inf    0.0726    0.0837  27.604 <0.0001
+
+Results are averaged over the levels of: line 
+Confidence level used: 0.95 
+
+SEGMENTED INTENSITY FIT (FIGURE 2B; FEMALE UNSELECTED LINES)
+Breakpoint = 15.5 generations; profile 95% interval = 12.5 to 28.25 
+Pre-break slope = 0.05820209 (SE 0.007900865 ); generation term F( 1 , 31 ) = 54.266 ; p = 2.70848e-08 
+
+Call:
+lm(formula = log_density ~ line + generation_c + I(generation_c^2), 
+    data = density)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-1.5547 -0.5915 -0.0419  0.4952  2.6524 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(>|t|)    
+(Intercept)        1.0099283  0.0391735  25.781  < 2e-16 ***
+line1              0.2903831  0.0345441   8.406  < 2e-16 ***
+line2              0.4626385  0.0483865   9.561  < 2e-16 ***
+line3             -0.2114687  0.0543012  -3.894 9.97e-05 ***
+line4             -0.3329571  0.0619652  -5.373 8.06e-08 ***
+line5             -0.1360748  0.0900376  -1.511    0.131    
+generation_c       0.0265208  0.0015889  16.691  < 2e-16 ***
+I(generation_c^2) -0.0014210  0.0002278  -6.238 4.77e-10 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.7255 on 5354 degrees of freedom
+Multiple R-squared:  0.09619,	Adjusted R-squared:  0.09501 
+F-statistic:  81.4 on 7 and 5354 DF,  p-value: < 2.2e-16
+
+[1] 11785.11
+[1] 11844.39
+Anova Table (Type II tests)
+
+Response: log_density
+                   Sum Sq   Df F value    Pr(>F)    
+line                78.09    5  29.673 < 2.2e-16 ***
+generation_c       146.63    1 278.594 < 2.2e-16 ***
+I(generation_c^2)   20.48    1  38.915 4.766e-10 ***
+Residuals         2817.91 5354                      
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ line    emmean     SE   df lower.CL upper.CL
+ Founder  1.300 0.0155 5354    1.270    1.331
+ A        1.473 0.0468 5354    1.381    1.564
+ C        0.798 0.0650 5354    0.671    0.926
+ D        0.677 0.0774 5354    0.525    0.829
+ MFS      0.874 0.1120 5354    0.654    1.094
+ RI       0.937 0.0758 5354    0.789    1.086
+
+Confidence level used: 0.95 
+ contrast      estimate     SE   df lower.CL upper.CL t.ratio p.value
+ Founder - A    -0.1723 0.0472 5354   -0.307 -0.03769  -3.649  0.0036
+ Founder - C     0.5019 0.0629 5354    0.323  0.68107   7.983 <0.0001
+ Founder - D     0.6233 0.0746 5354    0.411  0.83606   8.354 <0.0001
+ Founder - MFS   0.4265 0.1100 5354    0.113  0.73970   3.881  0.0015
+ Founder - RI    0.3629 0.0712 5354    0.160  0.56576   5.100 <0.0001
+ A - C           0.6741 0.0756 5354    0.459  0.88958   8.919 <0.0001
+ A - D           0.7956 0.0854 5354    0.552  1.03905   9.316 <0.0001
+ A - MFS         0.5987 0.1170 5354    0.264  0.93343   5.099 <0.0001
+ A - RI          0.5352 0.0822 5354    0.301  0.76942   6.512 <0.0001
+ C - D           0.1215 0.0901 5354   -0.135  0.37827   1.349  0.7576
+ C - MFS        -0.0754 0.1200 5354   -0.419  0.26774  -0.626  0.9891
+ C - RI         -0.1389 0.0846 5354   -0.380  0.10211  -1.643  0.5698
+ D - MFS        -0.1969 0.1250 5354   -0.553  0.15958  -1.575  0.6155
+ D - RI         -0.2604 0.0903 5354   -0.518 -0.00301  -2.884  0.0455
+ MFS - RI       -0.0636 0.1200 5354   -0.405  0.27833  -0.530  0.9950
+
+Confidence level used: 0.95 
+Conf-level adjustment: tukey method for comparing a family of 6 estimates 
+P value adjustment: tukey method for comparing a family of 6 estimates 
+Analysis of Variance Table
+
+Model 1: log_density ~ line
+Model 2: log_density ~ line + generation_c + I(generation_c^2)
+  Res.Df    RSS Df Sum of Sq      F    Pr(>F)    
+1   5356 3050.5                                  
+2   5354 2817.9  2    232.54 220.91 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ generation_c generation_c.trend      SE   df lower.CL upper.CL t.ratio p.value
+      -14.021            0.06633 0.00602 5354   0.0545  0.07813  11.016 <0.0001
+       -7.021            0.04643 0.00304 5354   0.0405  0.05238  15.295 <0.0001
+        0.979            0.02370 0.00180 5354   0.0202  0.02722  13.194 <0.0001
+        8.979            0.00096 0.00488 5354  -0.0086  0.01052   0.197  0.8439
+       16.979           -0.02178 0.00842 5354  -0.0383 -0.00526  -2.585  0.0098
+
+Results are averaged over the levels of: line 
+Confidence level used: 0.95 
+
+DENSITY CLASS: Incipient 
+
+Call:
+glm(formula = class_present ~ line + generation_c, family = binomial, 
+    data = class_data)
+
+Coefficients:
+             Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   -7.9989   178.5885  -0.045    0.964    
+line1          3.8136   178.5887   0.021    0.983    
+line2          3.7132   178.5895   0.021    0.983    
+line3         -9.1706   454.9179  -0.020    0.984    
+line4          5.0869   178.5904   0.028    0.977    
+line5         -8.5858   788.8525  -0.011    0.991    
+generation_c  -0.1735     0.0163 -10.641   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 1466.7  on 5361  degrees of freedom
+Residual deviance: 1276.3  on 5355  degrees of freedom
+AIC: 1290.3
+
+Number of Fisher Scoring iterations: 17
+
+Analysis of Deviance Table (Type II tests)
+
+Response: class_present
+             LR Chisq Df Pr(>Chisq)    
+line            3.672  5     0.5975    
+generation_c  161.914  1     <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ line        prob       SE  df asymp.LCL asymp.UCL
+ Founder 1.50e-02 2.23e-03 Inf   0.01120    0.0200
+ A       1.36e-02 9.53e-03 Inf   0.00340    0.0526
+ C       3.00e-08 1.79e-05 Inf   0.00000    1.0000
+ D       5.16e-02 4.98e-02 Inf   0.00733    0.2858
+ MFS     6.00e-08 5.90e-05 Inf   0.00000    1.0000
+ RI      5.44e-02 5.26e-02 Inf   0.00767    0.2996
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast      odds.ratio       SE  df asymp.LCL asymp.UCL null z.ratio p.value
+ Founder / A          1.1 1.00e+00 Inf   0.13651         9    1   0.137  1.0000
+ Founder / C     435487.2 2.23e+08 Inf   0.00000       Inf    1   0.025  1.0000
+ Founder / D          0.3 0.00e+00 Inf   0.01406         6    1  -1.213  0.8307
+ Founder / MFS   242650.2 2.28e+08 Inf   0.00000       Inf    1   0.013  1.0000
+ Founder / RI         0.3 0.00e+00 Inf   0.01293         5    1  -1.254  0.8097
+ A / C           393889.2 2.02e+08 Inf   0.00000       Inf    1   0.025  1.0000
+ A / D                0.3 0.00e+00 Inf   0.00745         9    1  -1.110  0.8775
+ A / MFS         219472.1 2.07e+08 Inf   0.00000       Inf    1   0.013  1.0000
+ A / RI               0.2 0.00e+00 Inf   0.00697         8    1  -1.152  0.8594
+ C / D                0.0 0.00e+00 Inf   0.00000       Inf    1  -0.028  1.0000
+ C / MFS              0.6 5.97e+02 Inf   0.00000       Inf    1  -0.001  1.0000
+ C / RI               0.0 0.00e+00 Inf   0.00000       Inf    1  -0.028  1.0000
+ D / MFS         866869.6 8.16e+08 Inf   0.00000       Inf    1   0.015  1.0000
+ D / RI               0.9 1.00e+00 Inf   0.01650        54    1  -0.039  1.0000
+ MFS / RI             0.0 0.00e+00 Inf   0.00000       Inf    1  -0.015  1.0000
+
+Confidence level used: 0.95 
+Conf-level adjustment: tukey method for comparing a family of 6 estimates 
+Intervals are back-transformed from the log odds ratio scale 
+P value adjustment: tukey method for comparing a family of 6 estimates 
+Tests are performed on the log odds ratio scale 
+ 1       generation_c.trend     SE  df asymp.LCL asymp.UCL z.ratio p.value
+ overall             -0.173 0.0163 Inf    -0.205    -0.142 -10.641 <0.0001
+
+Results are averaged over the levels of: line 
+Confidence level used: 0.95 
+
+DENSITY CLASS: Low 
+
+Call:
+glm(formula = class_present ~ line + generation_c, family = binomial, 
+    data = class_data)
+
+Coefficients:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -1.982115   0.175790 -11.275  < 2e-16 ***
+line1        -0.439557   0.194782  -2.257  0.02403 *  
+line2        -0.933472   0.325812  -2.865  0.00417 ** 
+line3         0.323844   0.307226   1.054  0.29184    
+line4         0.258515   0.383067   0.675  0.49977    
+line5         0.101661   0.614320   0.165  0.86856    
+generation_c -0.109849   0.007545 -14.560  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 3615.3  on 5361  degrees of freedom
+Residual deviance: 3336.1  on 5355  degrees of freedom
+AIC: 3350.1
+
+Number of Fisher Scoring iterations: 5
+
+Analysis of Deviance Table (Type II tests)
+
+Response: class_present
+             LR Chisq Df Pr(>Chisq)    
+line           16.683  5   0.005142 ** 
+generation_c  245.682  1  < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ line      prob      SE  df asymp.LCL asymp.UCL
+ Founder 0.0815 0.00463 Inf    0.0729    0.0911
+ A       0.0514 0.01660 Inf    0.0270    0.0955
+ C       0.1600 0.04300 Inf    0.0924    0.2628
+ D       0.1514 0.05490 Inf    0.0717    0.2919
+ MFS     0.1323 0.08350 Inf    0.0354    0.3882
+ RI      0.2153 0.05760 Inf    0.1234    0.3485
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast      odds.ratio     SE  df asymp.LCL asymp.UCL null z.ratio p.value
+ Founder / A        1.639 0.5720 Inf    0.6065     4.428    1   1.416  0.7173
+ Founder / C        0.466 0.1550 Inf    0.1805     1.203    1  -2.294  0.1964
+ Founder / D        0.498 0.2180 Inf    0.1425     1.737    1  -1.591  0.6045
+ Founder / MFS      0.582 0.4280 Inf    0.0717     4.722    1  -0.737  0.9774
+ Founder / RI       0.323 0.1150 Inf    0.1170     0.895    1  -3.162  0.0195
+ A / C              0.284 0.1320 Inf    0.0757     1.068    1  -2.707  0.0738
+ A / D              0.304 0.1650 Inf    0.0646     1.427    1  -2.195  0.2401
+ A / MFS            0.355 0.2840 Inf    0.0363     3.479    1  -1.293  0.7892
+ A / RI             0.197 0.0942 Inf    0.0507     0.769    1  -3.400  0.0088
+ C / D              1.068 0.5600 Inf    0.2391     4.766    1   0.124  1.0000
+ C / MFS            1.249 0.9840 Inf    0.1321    11.803    1   0.282  0.9998
+ C / RI             0.694 0.3160 Inf    0.1897     2.540    1  -0.802  0.9672
+ D / MFS            1.170 0.9770 Inf    0.1082    12.651    1   0.188  1.0000
+ D / RI             0.650 0.3460 Inf    0.1426     2.965    1  -0.808  0.9661
+ MFS / RI           0.556 0.4410 Inf    0.0580     5.323    1  -0.741  0.9768
+
+Confidence level used: 0.95 
+Conf-level adjustment: tukey method for comparing a family of 6 estimates 
+Intervals are back-transformed from the log odds ratio scale 
+P value adjustment: tukey method for comparing a family of 6 estimates 
+Tests are performed on the log odds ratio scale 
+ 1       generation_c.trend      SE  df asymp.LCL asymp.UCL z.ratio p.value
+ overall              -0.11 0.00754 Inf    -0.125   -0.0951 -14.560 <0.0001
+
+Results are averaged over the levels of: line 
+Confidence level used: 0.95 
+
+DENSITY CLASS: High 
+
+Call:
+glm(formula = class_present ~ line + generation_c, family = binomial, 
+    data = class_data)
+
+Coefficients:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   1.703254   0.170528   9.988  < 2e-16 ***
+line1         0.509132   0.188343   2.703  0.00687 ** 
+line2         0.938260   0.302401   3.103  0.00192 ** 
+line3        -0.212572   0.305394  -0.696  0.48639    
+line4        -0.370910   0.359908  -1.031  0.30274    
+line5        -0.073614   0.613087  -0.120  0.90443    
+generation_c  0.131830   0.007107  18.550  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 4267.1  on 5361  degrees of freedom
+Residual deviance: 3791.0  on 5355  degrees of freedom
+AIC: 3805
+
+Number of Fisher Scoring iterations: 5
+
+Analysis of Deviance Table (Type II tests)
+
+Response: class_present
+             LR Chisq Df Pr(>Chisq)    
+line            20.60  5  0.0009655 ***
+generation_c   419.94  1  < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ line     prob      SE  df asymp.LCL asymp.UCL
+ Founder 0.901 0.00518 Inf     0.891     0.911
+ A       0.933 0.01930 Inf     0.884     0.963
+ C       0.816 0.04800 Inf     0.703     0.893
+ D       0.791 0.06570 Inf     0.635     0.892
+ MFS     0.836 0.09960 Inf     0.551     0.955
+ RI      0.714 0.06650 Inf     0.568     0.825
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast      odds.ratio    SE  df asymp.LCL asymp.UCL null z.ratio p.value
+ Founder / A        0.651 0.207 Inf    0.2631      1.61    1  -1.350  0.7570
+ Founder / C        2.058 0.682 Inf    0.8003      5.29    1   2.178  0.2482
+ Founder / D        2.411 0.986 Inf    0.7516      7.73    1   2.152  0.2609
+ Founder / MFS      1.791 1.310 Inf    0.2215     14.48    1   0.795  0.9685
+ Founder / RI       3.667 1.250 Inf    1.3871      9.70    1   3.809  0.0019
+ A / C              3.161 1.400 Inf    0.8943     11.17    1   2.598  0.0978
+ A / D              3.703 1.860 Inf    0.8872     15.46    1   2.611  0.0945
+ A / MFS            2.751 2.170 Inf    0.2911     25.99    1   1.284  0.7940
+ A / RI             5.633 2.510 Inf    1.5822     20.05    1   3.879  0.0015
+ C / D              1.172 0.589 Inf    0.2797      4.91    1   0.315  0.9996
+ C / MFS            0.870 0.686 Inf    0.0920      8.23    1  -0.176  1.0000
+ C / RI             1.782 0.794 Inf    0.5003      6.35    1   1.296  0.7874
+ D / MFS            0.743 0.610 Inf    0.0715      7.71    1  -0.362  0.9992
+ D / RI             1.521 0.762 Inf    0.3648      6.34    1   0.837  0.9606
+ MFS / RI           2.048 1.610 Inf    0.2173     19.30    1   0.910  0.9440
+
+Confidence level used: 0.95 
+Conf-level adjustment: tukey method for comparing a family of 6 estimates 
+Intervals are back-transformed from the log odds ratio scale 
+P value adjustment: tukey method for comparing a family of 6 estimates 
+Tests are performed on the log odds ratio scale 
+ 1       generation_c.trend      SE  df asymp.LCL asymp.UCL z.ratio p.value
+ overall              0.132 0.00711 Inf     0.118     0.146  18.550 <0.0001
+
+Results are averaged over the levels of: line 
+Confidence level used: 0.95 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: day ~ design * mb + replicate + (1 | unit)
+   Data: development
+
+REML criterion at convergence: 19301.7
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.1886 -0.5760  0.1040  0.6483  3.5644 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ unit     (Intercept) 0.3191   0.5649  
+ Residual             1.4228   1.1928  
+Number of obs: 6031, groups:  unit, 12
+
+Fixed effects:
+             Estimate Std. Error        df t value Pr(>|t|)    
+(Intercept) 10.765149   0.173646  6.954566  61.995 8.44e-11 ***
+design1     -0.149330   0.163895  6.985074  -0.911  0.39258    
+mb1         -0.018941   0.163895  6.985076  -0.116  0.91124    
+replicate1   0.634786   0.173646  6.954566   3.656  0.00821 ** 
+design1:mb1 -0.002154   0.163895  6.985078  -0.013  0.98988    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) desgn1 mb1    rplct1
+design1      0.000                     
+mb1          0.000 -0.001              
+replicate1  -0.330  0.000  0.000       
+design1:mb1  0.000  0.000  0.000  0.000
+[1] 19315.71
+[1] 19362.64
+Type III Analysis of Variance Table with Satterthwaite's method
+           Sum Sq Mean Sq NumDF  DenDF F value  Pr(>F)   
+design     1.1812  1.1812     1 6.9851  0.8302 0.39258   
+mb         0.0190  0.0190     1 6.9851  0.0134 0.91124   
+replicate 19.0140 19.0140     1 6.9546 13.3637 0.00821 **
+design:mb  0.0002  0.0002     1 6.9851  0.0002 0.98988   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+design = MFS:
+ mb  emmean    SE   df lower.CL upper.CL
+ MB-   10.6 0.333 6.97     9.81     11.4
+ MB+   10.6 0.333 6.97     9.85     11.4
+
+design = RI:
+ mb  emmean    SE   df lower.CL upper.CL
+ MB-   10.9 0.333 7.00    10.11     11.7
+ MB+   10.9 0.333 6.97    10.14     11.7
+
+Results are averaged over the levels of: replicate 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+ contrast      design estimate    SE   df lower.CL upper.CL t.ratio p.value
+ (MB-) - (MB+) MFS     -0.0422 0.463 6.98    -1.36     1.28  -0.091  1.0000
+ (MB-) - (MB+) RI      -0.0336 0.464 6.99    -1.35     1.28  -0.072  1.0000
+
+Results are averaged over the levels of: replicate 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+P value adjustment: holm method for 2 tests 
+mb = MB-:
+ design emmean    SE   df lower.CL upper.CL
+ MFS      10.6 0.333 6.97     9.81     11.4
+ RI       10.9 0.333 7.00    10.11     11.7
+
+mb = MB+:
+ design emmean    SE   df lower.CL upper.CL
+ MFS      10.6 0.333 6.97     9.85     11.4
+ RI       10.9 0.333 6.97    10.14     11.7
+
+Results are averaged over the levels of: replicate 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+ contrast mb  estimate    SE   df lower.CL upper.CL t.ratio p.value
+ MFS - RI MB-   -0.303 0.464 6.99    -1.62     1.01  -0.653  1.0000
+ MFS - RI MB+   -0.294 0.463 6.98    -1.61     1.02  -0.635  1.0000
+
+Results are averaged over the levels of: replicate 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+P value adjustment: holm method for 2 tests 
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: day ~ design + replicate + (1 | unit)
+   Data: droplevels(filter(development, mb == "MB+"))
+
+REML criterion at convergence: 9841.7
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-3.2106 -0.5792  0.1049  0.8955  2.6383 
+
+Random effects:
+ Groups   Name        Variance Std.Dev.
+ unit     (Intercept) 0.2675   0.5172  
+ Residual             1.4023   1.1842  
+Number of obs: 3090, groups:  unit, 6
+
+Fixed effects:
+            Estimate Std. Error      df t value Pr(>|t|)    
+(Intercept)  10.8220     0.2250  2.9998  48.107 1.98e-05 ***
+design1      -0.1470     0.2123  3.0134  -0.692    0.538    
+replicate1    0.5203     0.2250  2.9998   2.313    0.104    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+           (Intr) desgn1
+design1     0.000       
+replicate1 -0.330  0.000
+[1] 9851.674
+[1] 9881.853
+Type III Analysis of Variance Table with Satterthwaite's method
+          Sum Sq Mean Sq NumDF  DenDF F value Pr(>F)
+design    0.6724  0.6724     1 3.0134  0.4795 0.5382
+replicate 7.5029  7.5029     1 2.9998  5.3505 0.1037
+ design emmean    SE   df lower.CL upper.CL
+ MFS      10.7 0.309 3.01     9.69     11.7
+ RI       11.0 0.309 3.01     9.99     12.0
+
+Results are averaged over the levels of: replicate 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+ contrast estimate    SE   df lower.CL upper.CL t.ratio p.value
+ MFS - RI   -0.294 0.425 3.01    -1.64     1.05  -0.692  0.5382
+
+Results are averaged over the levels of: replicate 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Generalized linear mixed model fit by maximum likelihood (Adaptive
+  Gauss-Hermite Quadrature, nAGQ = 10) [glmerMod]
+ Family: binomial  ( logit )
+Formula: cbind(pupated, failed) ~ design * mb + replicate + (1 | tray_id)
+   Data: pupation
+Control: tray_control
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+     54.1      57.0     -21.1      42.1         6 
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-0.43296 -0.10253  0.01696  0.27268  0.68769 
+
+Random effects:
+ Groups  Name        Variance Std.Dev.
+ tray_id (Intercept) 0.6556   0.8097  
+Number of obs: 12, groups:  tray_id, 12
+
+Fixed effects:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   3.3747     0.2624  12.860  < 2e-16 ***
+design1       0.1344     0.2499   0.538  0.59072    
+mb1          -0.4907     0.2502  -1.962  0.04981 *  
+replicate1   -0.3758     0.2622  -1.433  0.15180    
+design1:mb1   0.6481     0.2498   2.595  0.00946 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) desgn1 mb1    rplct1
+design1     -0.021                     
+mb1         -0.044  0.067              
+replicate1  -0.298 -0.042 -0.048       
+design1:mb1  0.047 -0.059 -0.035  0.053
+[1] 54.11264
+[1] 57.02208
+Analysis of Deviance Table (Type III Wald chisquare tests)
+
+Response: cbind(pupated, failed)
+               Chisq Df Pr(>Chisq)    
+(Intercept) 165.3795  1  < 2.2e-16 ***
+design        0.2892  1   0.590717    
+mb            3.8480  1   0.049806 *  
+replicate     2.0540  1   0.151804    
+design:mb     6.7337  1   0.009461 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[1] FALSE
+design = MFS:
+ mb   prob     SE  df asymp.LCL asymp.UCL
+ MB- 0.975 0.0122 Inf     0.936     0.991
+ MB+ 0.966 0.0163 Inf     0.915     0.987
+
+design = RI:
+ mb   prob     SE  df asymp.LCL asymp.UCL
+ MB- 0.891 0.0471 Inf     0.759     0.955
+ MB+ 0.988 0.0066 Inf     0.965     0.996
+
+Results are averaged over the levels of: replicate 
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast      design odds.ratio     SE  df asymp.LCL asymp.UCL null z.ratio
+ (MB-) / (MB+) MFS         1.370 0.9520 Inf    0.2887     6.499    1   0.453
+ (MB-) / (MB+) RI          0.103 0.0737 Inf    0.0205     0.514    1  -3.167
+ p.value
+  0.6505
+  0.0031
+
+Results are averaged over the levels of: replicate 
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+Intervals are back-transformed from the log odds ratio scale 
+P value adjustment: holm method for 2 tests 
+Tests are performed on the log odds ratio scale 
+mb = MB-:
+ design  prob     SE  df asymp.LCL asymp.UCL
+ MFS    0.975 0.0122 Inf     0.936     0.991
+ RI     0.891 0.0471 Inf     0.759     0.955
+
+mb = MB+:
+ design  prob     SE  df asymp.LCL asymp.UCL
+ MFS    0.966 0.0163 Inf     0.915     0.987
+ RI     0.988 0.0066 Inf     0.965     0.996
+
+Results are averaged over the levels of: replicate 
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast mb  odds.ratio   SE  df asymp.LCL asymp.UCL null z.ratio p.value
+ MFS / RI MB-      4.783 3.28 Inf    1.0289     22.24    1   2.283  0.0449
+ MFS / RI MB+      0.358 0.26 Inf    0.0701      1.83    1  -1.413  0.1577
+
+Results are averaged over the levels of: replicate 
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+Intervals are back-transformed from the log odds ratio scale 
+P value adjustment: holm method for 2 tests 
+Tests are performed on the log odds ratio scale 
+Generalized linear mixed model fit by maximum likelihood (Adaptive
+  Gauss-Hermite Quadrature, nAGQ = 10) [glmerMod]
+ Family: binomial  ( logit )
+Formula: cbind(pupated, failed) ~ design + replicate + (1 | tray_id)
+   Data: droplevels(filter(pupation, mb == "MB+"))
+Control: tray_control
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+     27.4      26.6      -9.7      19.4         2 
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-0.2436 -0.1466  0.1409  0.2899  0.4057 
+
+Random effects:
+ Groups  Name        Variance Std.Dev.
+ tray_id (Intercept) 0.8214   0.9063  
+Number of obs: 6, groups:  tray_id, 6
+
+Fixed effects:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   3.7500     0.4181   8.970   <2e-16 ***
+design1      -0.5706     0.4039  -1.412    0.158    
+replicate1    0.1446     0.4173   0.347    0.729    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+           (Intr) desgn1
+design1    -0.068       
+replicate1 -0.253 -0.087
+[1] 27.44589
+[1] 26.61293
+Analysis of Deviance Table (Type III Wald chisquare tests)
+
+Response: cbind(pupated, failed)
+              Chisq Df Pr(>Chisq)    
+(Intercept) 80.4644  1     <2e-16 ***
+design       1.9951  1     0.1578    
+replicate    0.1201  1     0.7289    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+[1] FALSE
+ design  prob      SE  df asymp.LCL asymp.UCL
+ MFS    0.960 0.02150 Inf     0.889     0.986
+ RI     0.987 0.00778 Inf     0.959     0.996
+
+Results are averaged over the levels of: replicate 
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast odds.ratio    SE  df asymp.LCL asymp.UCL null z.ratio p.value
+ MFS / RI      0.319 0.258 Inf    0.0656      1.56    1  -1.412  0.1578
+
+Results are averaged over the levels of: replicate 
+Confidence level used: 0.95 
+Intervals are back-transformed from the log odds ratio scale 
+Tests are performed on the log odds ratio scale 
+# A tibble: 16 × 5
+   Colony cage           n n_fed n_statuses
+   <fct>  <fct>      <int> <int>      <int>
+ 1 MFS-   MFS-.2.C1A   106     0          1
+ 2 MFS-   MFS-.2.C1B    54    54          1
+ 3 MFS-   MFS-.2.C2A    63     0          1
+ 4 MFS-   MFS-.2.C2B   114   114          1
+ 5 MFS+   MFS+.2.C1A   126     0          1
+ 6 MFS+   MFS+.2.C1B    31    31          1
+ 7 MFS+   MFS+.2.C2A    88     0          1
+ 8 MFS+   MFS+.2.C2B   107   107          1
+ 9 RI-    RI-.2.C1A    100     0          1
+10 RI-    RI-.2.C1B     38    38          1
+11 RI-    RI-.2.C2A     98     0          1
+12 RI-    RI-.2.C2B     79    79          1
+13 RI+    RI+.2.C1A     47     0          1
+14 RI+    RI+.2.C1B     91    91          1
+15 RI+    RI+.2.C2A     88     0          1
+16 RI+    RI+.2.C2B     83    83          1
+Generalized linear mixed model fit by maximum likelihood (Adaptive
+  Gauss-Hermite Quadrature, nAGQ = 10) [glmerMod]
+ Family: binomial  ( logit )
+Formula: fed ~ design * mb + (1 | cage)
+   Data: bloodfeeding
+Control: glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 2e+05))
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+     38.3      64.2     -14.2      28.3      1308 
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-0.01625 -0.01142 -0.01020  0.01190  0.01973 
+
+Random effects:
+ Groups Name        Variance Std.Dev.
+ cage   (Intercept) 676.6    26.01   
+Number of obs: 1313, groups:  cage, 16
+
+Fixed effects:
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept) -0.11950    4.89923  -0.024    0.981
+design1     -0.04787    4.89917  -0.010    0.992
+mb1         -0.03976    4.89922  -0.008    0.994
+design1:mb1  0.18361    4.89919   0.037    0.970
+
+Correlation of Fixed Effects:
+            (Intr) desgn1 mb1  
+design1     0.005              
+mb1         0.001  0.003       
+design1:mb1 0.003  0.001  0.005
+[1] 38.34952
+[1] 64.24987
+Analysis of Deviance Table (Type III Wald chisquare tests)
+
+Response: fed
+             Chisq Df Pr(>Chisq)
+(Intercept) 0.0006  1     0.9805
+design      0.0001  1     0.9922
+mb          0.0001  1     0.9935
+design:mb   0.0014  1     0.9701
+[1] FALSE
+design = MFS:
+ mb   prob   SE  df asymp.LCL asymp.UCL
+ MB- 0.494 2.46 Inf  4.05e-09         1
+ MB+ 0.423 2.39 Inf  3.32e-09         1
+
+design = RI:
+ mb   prob   SE  df asymp.LCL asymp.UCL
+ MB- 0.427 2.39 Inf  3.65e-09         1
+ MB+ 0.538 2.43 Inf  5.50e-09         1
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast      design odds.ratio    SE  df asymp.LCL asymp.UCL null z.ratio
+ (MB-) / (MB+) MFS          1.33 18.50 Inf  3.98e-14  4.47e+13    1   0.021
+ (MB-) / (MB+) RI           0.64  8.84 Inf  2.26e-14  1.81e+13    1  -0.032
+ p.value
+  1.0000
+  1.0000
+
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+Intervals are back-transformed from the log odds ratio scale 
+P value adjustment: holm method for 2 tests 
+Tests are performed on the log odds ratio scale 
+mb = MB-:
+ design  prob   SE  df asymp.LCL asymp.UCL
+ MFS    0.494 2.46 Inf  4.05e-09         1
+ RI     0.427 2.39 Inf  3.65e-09         1
+
+mb = MB+:
+ design  prob   SE  df asymp.LCL asymp.UCL
+ MFS    0.423 2.39 Inf  3.32e-09         1
+ RI     0.538 2.43 Inf  5.50e-09         1
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast mb  odds.ratio    SE  df asymp.LCL asymp.UCL null z.ratio p.value
+ MFS / RI MB-      1.312 18.20 Inf  4.17e-14  4.13e+13    1   0.020  1.0000
+ MFS / RI MB+      0.629  8.72 Inf  2.09e-14  1.90e+13    1  -0.033  1.0000
+
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+Intervals are back-transformed from the log odds ratio scale 
+P value adjustment: holm method for 2 tests 
+Tests are performed on the log odds ratio scale 
+         model AIC BIC parameters               status
+1 Method by MB  NA  NA         NA Pending cage records
+2  Sister line  NA  NA         NA Pending cage records
+Both models await verified replicate 1 cage records. 
+# A tibble: 7 × 5
+  Colony mb    Median n_replicates females
+  <fct>  <fct>  <dbl>        <int>   <int>
+1 Line A MB+       12            1     359
+2 Line C MB+       11            1     332
+3 Line D MB+       11            1     390
+4 MFS-   MB-       13            1     337
+5 MFS+   MB+       14            1     352
+6 RI-    MB-       11            1     315
+7 RI+    MB+       12            1     309
+Call:
+survival::survdiff(formula = survival::Surv(time, event) ~ mb + 
+    strata(replicate), data = E_FEM)
+
+          N Observed Expected (O-E)^2/E (O-E)^2/V
+mb=MB-  652      652      636     0.411     0.679
+mb=MB+ 1742     1742     1758     0.149     0.679
+
+ Chisq= 0.7  on 1 degrees of freedom, p= 0.4 
+
+PANEL F CAGE MEANS
+# A tibble: 16 × 7
+   Colony mb    cage_block feeding_status mean_lifespan     n deaths_first_week
+   <fct>  <fct> <chr>      <fct>                  <dbl> <int>             <int>
+ 1 MFS-   MB-   C1         unfed                  12.3    106                22
+ 2 MFS-   MB-   C1         fed                    13.2     54                 0
+ 3 MFS-   MB-   C2         unfed                   9.14    63                31
+ 4 MFS-   MB-   C2         fed                    14.3    114                 5
+ 5 MFS+   MB+   C1         unfed                  14.7    126                 6
+ 6 MFS+   MB+   C1         fed                    17.1     31                 0
+ 7 MFS+   MB+   C2         unfed                  10.8     88                26
+ 8 MFS+   MB+   C2         fed                    13.1    107                 6
+ 9 RI-    MB-   C1         unfed                  11.0    100                18
+10 RI-    MB-   C1         fed                    13.5     38                 0
+11 RI-    MB-   C2         unfed                   9.26    98                32
+12 RI-    MB-   C2         fed                    12.5     79                 4
+13 RI+    MB+   C1         unfed                  10.2     47                20
+14 RI+    MB+   C1         fed                    14.4     91                 0
+15 RI+    MB+   C2         unfed                   8.66    88                38
+16 RI+    MB+   C2         fed                    12.9     83                 2
+
+PANEL F PAIRED CAGE TEST
+
+	Paired t-test
+
+data:  F_WIDE$fed and F_WIDE$unfed
+t = 6.5529, df = 7, p-value = 0.000318
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 1.997345 4.252654
+sample estimates:
+mean difference 
+          3.125 
+
+Panel F cage means (fed, unfed), paired n = 8 pairs; cages = 16 
+# A tibble: 2 × 5
+  feeding_status mean_cage_lifespan cages females deaths_first_week
+  <fct>                       <dbl> <int>   <int>             <int>
+1 unfed                        10.8     8     716               193
+2 fed                          13.9     8     597                17
+
+PANEL E COX SENSITIVITY: UNSTRATIFIED MODEL AND PH DIAGNOSTIC
+Call:
+coxph(formula = reformulate(cox_unstrat_terms, response = "Surv(time, event)"), 
+    data = adult_all, x = TRUE, cluster = cage)
+
+  n= 2394, number of events= 2394 
+
+       coef exp(coef) se(coef) robust se     z Pr(>|z|)
+mb1 0.02077   1.02098  0.02298   0.08746 0.237    0.812
+
+    exp(coef) exp(-coef) lower .95 upper .95
+mb1     1.021     0.9794    0.8601     1.212
+
+Concordance= 0.502  (se = 0.024 )
+Likelihood ratio test= 0.81  on 1 df,   p=0.4
+Wald test            = 0.06  on 1 df,   p=0.8
+Score (logrank) test = 0.82  on 1 df,   p=0.4,   Robust = 0.06  p=0.8
+
+  (Note: the likelihood ratio and score tests assume independence of
+     observations within a cluster, the Wald and robust score tests do not).
+       chisq df    p
+mb     0.565  1 0.45
+GLOBAL 0.565  1 0.45
+
+PANEL E COX SENSITIVITY: SEX-STRATIFIED MODEL AND PH DIAGNOSTIC
+Call:
+coxph(formula = reformulate(cox_strat_terms, response = "Surv(time, event)"), 
+    data = adult_all, x = TRUE, cluster = cage)
+
+  n= 2394, number of events= 2394 
+
+       coef exp(coef) se(coef) robust se     z Pr(>|z|)
+mb1 0.02077   1.02098  0.02298   0.08746 0.237    0.812
+
+    exp(coef) exp(-coef) lower .95 upper .95
+mb1     1.021     0.9794    0.8601     1.212
+
+Concordance= 0.502  (se = 0.024 )
+Likelihood ratio test= 0.81  on 1 df,   p=0.4
+Wald test            = 0.06  on 1 df,   p=0.8
+Score (logrank) test = 0.82  on 1 df,   p=0.4,   Robust = 0.06  p=0.8
+
+  (Note: the likelihood ratio and score tests assume independence of
+     observations within a cluster, the Wald and robust score tests do not).
+       chisq df    p
+mb     0.565  1 0.45
+GLOBAL 0.565  1 0.45
+
+PANEL F COX SENSITIVITY AND PH DIAGNOSTIC
+Call:
+coxph(formula = Surv(time, event) ~ feeding_status * mb, data = bloodfeeding, 
+    x = TRUE, cluster = cage)
+
+  n= 1313, number of events= 1313 
+
+                       coef exp(coef) se(coef) robust se     z Pr(>|z|)   
+feeding_status1     0.22948   1.25795  0.02821   0.08488 2.704  0.00686 **
+mb1                 0.10226   1.10767  0.02789   0.09421 1.085  0.27774   
+feeding_status1:mb1 0.05218   1.05357  0.02778   0.09230 0.565  0.57180   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+                    exp(coef) exp(-coef) lower .95 upper .95
+feeding_status1         1.258     0.7949    1.0652     1.486
+mb1                     1.108     0.9028    0.9209     1.332
+feeding_status1:mb1     1.054     0.9492    0.8792     1.262
+
+Concordance= 0.596  (se = 0.026 )
+Likelihood ratio test= 83.16  on 3 df,   p=<2e-16
+Wald test            = 11.67  on 3 df,   p=0.009
+Score (logrank) test = 87.62  on 3 df,   p=<2e-16,   Robust = 5.98  p=0.1
+
+  (Note: the likelihood ratio and score tests assume independence of
+     observations within a cluster, the Wald and robust score tests do not).
+                   chisq df       p
+feeding_status    31.499  1 2.0e-08
+mb                 0.152  1    0.70
+feeding_status:mb  0.675  1    0.41
+GLOBAL            32.839  3 3.5e-07
+
+SURVIVAL ANALYSIS AUDIT
+E: both replicates, all eight lines; Kaplan-Meier curves, median lifespan, log-rank stratified by replicate.
+F: replicate 2, female cage-level feed assignment; paired within line and C1/C2 block.
+See the line-level and cage-level results printed in Section 14; do not use Cox HRs as headline estimates.
+
+Call:
+lm(formula = wing ~ design * mb, data = wing)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.39775 -0.06440  0.00560  0.07725  0.37225 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  2.963911   0.009132 324.567  < 2e-16 ***
+design1     -0.002839   0.009132  -0.311  0.75624    
+mb1         -0.027839   0.009132  -3.049  0.00262 ** 
+design1:mb1 -0.020489   0.009132  -2.244  0.02597 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.1295 on 197 degrees of freedom
+Multiple R-squared:  0.0686,	Adjusted R-squared:  0.05441 
+F-statistic: 4.836 on 3 and 197 DF,  p-value: 0.002858
+
+[1] -245.4621
+[1] -228.9456
+Anova Table (Type III tests)
+
+Response: wing
+             Sum Sq  Df    F value    Pr(>F)    
+(Intercept) 1765.61   1 1.0534e+05 < 2.2e-16 ***
+design         0.00   1 9.6600e-02  0.756237    
+mb             0.16   1 9.2934e+00  0.002616 ** 
+design:mb      0.08   1 5.0339e+00  0.025968 *  
+Residuals      3.30 197                         
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+design = MFS:
+ mb  emmean     SE  df lower.CL upper.CL
+ MB-   2.91 0.0181 197     2.88     2.95
+ MB+   3.01 0.0183 197     2.97     3.05
+
+design = RI:
+ mb  emmean     SE  df lower.CL upper.CL
+ MB-   2.96 0.0183 197     2.92     3.00
+ MB+   2.97 0.0183 197     2.94     3.01
+
+Confidence level used: 0.95 
+ contrast      design estimate     SE  df lower.CL upper.CL t.ratio p.value
+ (MB-) - (MB+) MFS     -0.0967 0.0258 197  -0.1548  -0.0385  -3.751  0.0005
+ (MB-) - (MB+) RI      -0.0147 0.0259 197  -0.0732   0.0438  -0.568  0.5709
+
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+P value adjustment: holm method for 2 tests 
+mb = MB-:
+ design emmean     SE  df lower.CL upper.CL
+ MFS      2.91 0.0181 197     2.88     2.95
+ RI       2.96 0.0183 197     2.92     3.00
+
+mb = MB+:
+ design emmean     SE  df lower.CL upper.CL
+ MFS      3.01 0.0183 197     2.97     3.05
+ RI       2.97 0.0183 197     2.94     3.01
+
+Confidence level used: 0.95 
+ contrast mb  estimate     SE  df lower.CL upper.CL t.ratio p.value
+ MFS - RI MB-  -0.0467 0.0258 197  -0.1048   0.0115  -1.811  0.1434
+ MFS - RI MB+   0.0353 0.0259 197  -0.0232   0.0938   1.363  0.1743
+
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+P value adjustment: holm method for 2 tests 
+
+Call:
+lm(formula = day ~ log_density + Colony + sex, data = recorded_age)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-5.0067 -2.1325 -0.0581  1.2074 15.4574 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 18.004804   0.113842 158.156  < 2e-16 ***
+log_density  0.666921   0.115160   5.791 1.03e-08 ***
+Colony1      0.002701   0.264275   0.010   0.9918    
+Colony2      0.186048   0.223712   0.832   0.4059    
+Colony3      0.117045   0.208469   0.561   0.5747    
+Colony4     -0.659401   0.191332  -3.446   0.0006 ***
+Colony5      0.395132   0.192395   2.054   0.0403 *  
+sex1         1.093210   0.105992  10.314  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 2.536 on 753 degrees of freedom
+Multiple R-squared:  0.2392,	Adjusted R-squared:  0.2321 
+F-statistic: 33.82 on 7 and 753 DF,  p-value: < 2.2e-16
+
+[1] 3585.652
+[1] 3627.363
+Anova Table (Type II tests)
+
+Response: day
+            Sum Sq  Df  F value    Pr(>F)    
+log_density  215.6   1  33.5387 1.026e-08 ***
+Colony        97.9   5   3.0448  0.009934 ** 
+sex          683.9   1 106.3804 < 2.2e-16 ***
+Residuals   4841.0 753                       
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ Colony emmean    SE  df lower.CL upper.CL
+ A        18.4 0.304 753     17.8     19.0
+ B        18.6 0.249 753     18.1     19.1
+ C        18.5 0.229 753     18.1     19.0
+ D        17.8 0.205 753     17.4     18.2
+ MFS+     18.8 0.207 753     18.4     19.2
+ RI+      18.4 0.210 753     18.0     18.8
+
+Results are averaged over the levels of: sex 
+Confidence level used: 0.95 
+ contrast       estimate    SE  df lower.CL upper.CL t.ratio p.value
+ A - B           -0.1833 0.390 753  -1.2975    0.931  -0.470  0.9971
+ A - C           -0.1143 0.377 753  -1.1918    0.963  -0.303  0.9997
+ A - D            0.6621 0.364 753  -0.3770    1.701   1.821  0.4531
+ A - (MFS+)      -0.3924 0.364 753  -1.4334    0.648  -1.077  0.8905
+ A - (RI+)        0.0442 0.368 753  -1.0075    1.096   0.120  1.0000
+ B - C            0.0690 0.336 753  -0.8901    1.028   0.206  0.9999
+ B - D            0.8454 0.320 753  -0.0699    1.761   2.639  0.0893
+ B - (MFS+)      -0.2091 0.321 753  -1.1270    0.709  -0.651  0.9870
+ B - (RI+)        0.2276 0.325 753  -0.7001    1.155   0.701  0.9818
+ C - D            0.7764 0.304 753  -0.0929    1.646   2.552  0.1108
+ C - (MFS+)      -0.2781 0.305 753  -1.1508    0.595  -0.910  0.9439
+ C - (RI+)        0.1586 0.309 753  -0.7254    1.043   0.513  0.9957
+ D - (MFS+)      -1.0545 0.287 753  -1.8743   -0.235  -3.675  0.0035
+ D - (RI+)       -0.6179 0.293 753  -1.4537    0.218  -2.112  0.2821
+ (MFS+) - (RI+)   0.4367 0.294 753  -0.4025    1.276   1.487  0.6730
+
+Results are averaged over the levels of: sex 
+Confidence level used: 0.95 
+Conf-level adjustment: tukey method for comparing a family of 6 estimates 
+P value adjustment: tukey method for comparing a family of 6 estimates 
+ sex    emmean    SE  df lower.CL upper.CL
+ female   19.5 0.122 753     19.3     19.7
+ male     17.3 0.167 753     17.0     17.6
+
+Results are averaged over the levels of: Colony 
+Confidence level used: 0.95 
+ contrast      estimate    SE  df lower.CL upper.CL t.ratio p.value
+ female - male     2.19 0.212 753     1.77      2.6  10.314 <0.0001
+
+Results are averaged over the levels of: Colony 
+Confidence level used: 0.95 
+ 1       log_density.trend    SE  df lower.CL upper.CL t.ratio p.value
+ overall             0.667 0.115 753    0.441    0.893   5.791 <0.0001
+
+Results are averaged over the levels of: Colony, sex 
+Confidence level used: 0.95 
+
+Call:
+lm(formula = mean_wing ~ mean_density, data = wing_density)
+
+Residuals:
+       1        2        3        4        5        6 
+-0.04743  0.05822 -0.03826 -0.02046  0.02478  0.02315 
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   2.69746    0.09563  28.206  9.4e-06 ***
+mean_density  0.44985    0.15941   2.822   0.0477 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.04656 on 4 degrees of freedom
+Multiple R-squared:  0.6657,	Adjusted R-squared:  0.5821 
+F-statistic: 7.964 on 1 and 4 DF,  p-value: 0.04773
+
+[1] -16.20951
+[1] -16.83423
+Anova Table (Type II tests)
+
+Response: mean_wing
+                Sum Sq Df F value  Pr(>F)  
+mean_density 0.0172647  1  7.9638 0.04773 *
+Residuals    0.0086716  4                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ 1       mean_density.trend    SE df lower.CL upper.CL t.ratio p.value
+ overall               0.45 0.159  4  0.00727    0.892   2.822  0.0477
+
+Confidence level used: 0.95 
+
+Call:
+glm(formula = positive ~ mating * sex, family = binomial, data = mating)
+
+Coefficients:
+              Estimate Std. Error z value Pr(>|z|)  
+(Intercept)   0.243921   0.124818   1.954   0.0507 .
+mating1      -0.127048   0.124818  -1.018   0.3087  
+sex1          0.007842   0.124818   0.063   0.9499  
+mating1:sex1  0.042339   0.124818   0.339   0.7345  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 362.09  on 263  degrees of freedom
+Residual deviance: 360.99  on 260  degrees of freedom
+AIC: 368.99
+
+Number of Fisher Scoring iterations: 4
+
+[1] 368.9888
+[1] 383.2926
+Analysis of Deviance Table (Type III tests)
+
+Response: positive
+           LR Chisq Df Pr(>Chisq)
+mating      1.03842  1     0.3082
+sex         0.00395  1     0.9499
+mating:sex  0.11511  1     0.7344
+sex = female:
+ mating   prob     SE  df asymp.LCL asymp.UCL
+ unmated 0.542 0.0587 Inf     0.426     0.653
+ mated   0.583 0.0581 Inf     0.467     0.691
+
+sex = male:
+ mating   prob     SE  df asymp.LCL asymp.UCL
+ unmated 0.517 0.0645 Inf     0.392     0.639
+ mated   0.600 0.0632 Inf     0.472     0.715
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast        sex    odds.ratio    SE  df asymp.LCL asymp.UCL null z.ratio
+ unmated / mated female      0.844 0.284 Inf     0.397      1.79    1  -0.504
+ unmated / mated male        0.713 0.263 Inf     0.312      1.63    1  -0.918
+ p.value
+  0.7172
+  0.7172
+
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+Intervals are back-transformed from the log odds ratio scale 
+P value adjustment: holm method for 2 tests 
+Tests are performed on the log odds ratio scale 
+mating = unmated:
+ sex     prob     SE  df asymp.LCL asymp.UCL
+ female 0.542 0.0587 Inf     0.426     0.653
+ male   0.517 0.0645 Inf     0.392     0.639
+
+mating = mated:
+ sex     prob     SE  df asymp.LCL asymp.UCL
+ female 0.583 0.0581 Inf     0.467     0.691
+ male   0.600 0.0632 Inf     0.472     0.715
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+ contrast      mating  odds.ratio    SE  df asymp.LCL asymp.UCL null z.ratio
+ female / male unmated      1.106 0.387 Inf     0.504      2.42    1   0.287
+ female / male mated        0.933 0.332 Inf     0.420      2.07    1  -0.194
+ p.value
+  1.0000
+  1.0000
+
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+Intervals are back-transformed from the log odds ratio scale 
+P value adjustment: holm method for 2 tests 
+Tests are performed on the log odds ratio scale 
+
+Call:
+lm(formula = log_density ~ mating * sex, data = mating_density)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-0.7578 -0.2328 -0.0463  0.2294  1.5490 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   0.810390   0.032497  24.938  < 2e-16 ***
+mating1       0.101254   0.032497   3.116  0.00221 ** 
+sex1         -0.000778   0.032497  -0.024  0.98093    
+mating1:sex1  0.025212   0.032497   0.776  0.43911    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.3928 on 144 degrees of freedom
+Multiple R-squared:  0.07025,	Adjusted R-squared:  0.05088 
+F-statistic: 3.627 on 3 and 144 DF,  p-value: 0.0146
+
+[1] 149.3848
+[1] 164.3709
+Anova Table (Type III tests)
+
+Response: log_density
+            Sum Sq  Df  F value    Pr(>F)    
+(Intercept) 95.973   1 621.8839 < 2.2e-16 ***
+mating       1.498   1   9.7084  0.002214 ** 
+sex          0.000   1   0.0006  0.980933    
+mating:sex   0.093   1   0.6019  0.439112    
+Residuals   22.223 144                       
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+sex = female:
+ mating  emmean     SE  df lower.CL upper.CL
+ unmated  0.936 0.0629 144    0.812    1.060
+ mated    0.683 0.0606 144    0.563    0.803
+
+sex = male:
+ mating  emmean     SE  df lower.CL upper.CL
+ unmated  0.887 0.0706 144    0.748    1.027
+ mated    0.735 0.0655 144    0.606    0.865
+
+Confidence level used: 0.95 
+ contrast        sex    estimate     SE  df lower.CL upper.CL t.ratio p.value
+ unmated - mated female    0.253 0.0874 144   0.0551    0.451   2.895  0.0088
+ unmated - mated male      0.152 0.0963 144  -0.0659    0.370   1.580  0.1163
+
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+P value adjustment: holm method for 2 tests 
+mating = unmated:
+ sex    emmean     SE  df lower.CL upper.CL
+ female  0.936 0.0629 144    0.812    1.060
+ male    0.887 0.0706 144    0.748    1.027
+
+mating = mated:
+ sex    emmean     SE  df lower.CL upper.CL
+ female  0.683 0.0606 144    0.563    0.803
+ male    0.735 0.0655 144    0.606    0.865
+
+Confidence level used: 0.95 
+ contrast      mating  estimate     SE  df lower.CL upper.CL t.ratio p.value
+ female - male unmated   0.0489 0.0945 144   -0.165    0.263   0.517  1.0000
+ female - male mated    -0.0520 0.0892 144   -0.254    0.150  -0.583  1.0000
+
+Confidence level used: 0.95 
+Conf-level adjustment: bonferroni method for 2 estimates 
+P value adjustment: holm method for 2 tests 
+
+FITTED MODEL SUMMARY (printed in the console)
+                     Model     Model_class     N         AIC         BIC
+                Prevalence          glm/lm 12555 15822.02889 15881.53188
+            Colony_density              lm  5362 11785.10672 11844.39055
+           Class_Incipient          glm/lm  5362  1290.32502  1336.43467
+                 Class_Low          glm/lm  5362  3350.05225  3396.16189
+                Class_High          glm/lm  5362  3805.02236  3851.13201
+               Development lmerModLmerTest  6031 19315.70928 19362.64195
+        Development_MBplus lmerModLmerTest  3090  9851.67381  9881.85344
+                  Pupation        glmerMod    12    54.11264    57.02208
+           Pupation_MBplus        glmerMod     6    27.44589    26.61293
+             Blood_feeding        glmerMod  1313    38.34952    64.24987
+ Survival_Cox_unstratified           coxph  2394 32476.89852 32482.67925
+   Survival_Cox_stratified           coxph  2394 32476.89852 32482.67925
+   Feeding_Cox_sensitivity           coxph  1313 16160.72399 16176.26419
+                      Wing              lm   201  -245.46211  -228.94559
+      Recorded_age_density              lm   761  3585.65175  3627.36345
+              Wing_density              lm     6   -16.20951   -16.83423
+         Mating_prevalence          glm/lm   264   368.98883   383.29262
+            Mating_density              lm   148   149.38484   164.37090
+                                                          Formula
+                                   positive ~ line + generation_c
+            log_density ~ line + generation_c + I(generation_c^2)
+                              class_present ~ line + generation_c
+                              class_present ~ line + generation_c
+                              class_present ~ line + generation_c
+                       day ~ design * mb + replicate + (1 | unit)
+                            day ~ design + replicate + (1 | unit)
+ cbind(pupated, failed) ~ design * mb + replicate + (1 | tray_id)
+      cbind(pupated, failed) ~ design + replicate + (1 | tray_id)
+                                   fed ~ design * mb + (1 | cage)
+                                           Surv(time, event) ~ mb
+                             Surv(time, event) ~ mb + strata(sex)
+                          Surv(time, event) ~ feeding_status * mb
+                                               wing ~ design * mb
+                                 day ~ log_density + Colony + sex
+                                         mean_wing ~ mean_density
+                                          positive ~ mating * sex
+                                       log_density ~ mating * sex
+
+======================================================================
+MANUSCRIPT AND SUPPLEMENT STATISTICS
+======================================================================
+
+--- A. Prevalence across generations (Fig. 2A, Table S1) ---
+[A_n] n = 12555 mosquitoes, 7 screening populations, generations 1-32
+[A_gen_LR] generation: chi2(1) = 850.48, p = 5.71e-187
+[A_pop_LR] population: chi2(6) = 599.46, p = 3.05e-126
+[A_gen_slope] log-odds +0.07817 per generation (SE 0.00283; 95% CI 0.0726 to 0.0837); OR 1.0813 (1.0753-1.0873)
+[A_adj_prev] Founder 67.0% (65.9-68.1); A 31.8% (28.9-34.9); B 59.1% (54.4-63.7); C 28.8% (25.2-32.6); D 31.8% (27.5-36.4); MFS+ 54.3% (47.7-60.6); RI+ 52.4% (46.3-58.4)
+[S1_01] Founder vs A: OR 4.35 (3.46-5.48), Tukey p = <0.0001
+[S1_02] Founder vs B: OR 1.41 (1.03-1.92), Tukey p = 0.0234
+[S1_03] Founder vs C: OR 5.03 (3.74-6.75), Tukey p = <0.0001
+[S1_04] Founder vs D: OR 4.36 (3.14-6.06), Tukey p = <0.0001
+[S1_05] Founder vs MFS+: OR 1.71 (1.14-2.58), Tukey p = 0.0019
+[S1_06] Founder vs RI+: OR 1.85 (1.26-2.72), Tukey p = <0.0001
+[S1_07] A vs B: OR 0.32 (0.23-0.46), Tukey p = <0.0001
+[S1_08] A vs C: OR 1.16 (0.83-1.60), Tukey p = 0.8549
+[S1_09] A vs D: OR 1.00 (0.70-1.43), Tukey p = 1.0000
+[S1_10] A vs MFS+: OR 0.39 (0.25-0.61), Tukey p = <0.0001
+[S1_11] A vs RI+: OR 0.42 (0.28-0.64), Tukey p = <0.0001
+[S1_12] B vs C: OR 3.58 (2.45-5.23), Tukey p = <0.0001
+[S1_13] B vs D: OR 3.10 (2.07-4.65), Tukey p = <0.0001
+[S1_14] B vs MFS+: OR 1.22 (0.76-1.96), Tukey p = 0.8822
+[S1_15] B vs RI+: OR 1.32 (0.84-2.06), Tukey p = 0.5456
+[S1_16] C vs D: OR 0.87 (0.59-1.28), Tukey p = 0.9361
+[S1_17] C vs MFS+: OR 0.34 (0.21-0.54), Tukey p = <0.0001
+[S1_18] C vs RI+: OR 0.37 (0.24-0.57), Tukey p = <0.0001
+[S1_19] D vs MFS+: OR 0.39 (0.24-0.64), Tukey p = <0.0001
+[S1_20] D vs RI+: OR 0.42 (0.27-0.67), Tukey p = <0.0001
+[S1_21] MFS+ vs RI+: OR 1.08 (0.64-1.82), Tukey p = 0.9995
+[A_founder_g1] generation 1: 24/149 = 16.1%
+[A_founder_g32] generation 32: 240/280 = 85.7%
+[A_sex_OR_factor] males vs females, adjusted for generation (factor): OR 0.697 (0.64-0.76), p = 4.10e-15
+[A_sex_OR_linear] males vs females, adjusted for generation (linear): OR 0.747 (0.68-0.81), p = 5.02e-11
+[A_sex_n] 9274 founder mosquitoes (4595 females, 4679 males); 27 generations screened in both sexes
+[A_sex_sign] female prevalence exceeded male prevalence in 23 of 27 generations, exact binomial p = 3.11e-04
+[A_sex_overall] founder colony: females 2898/4595 = 63.1%; males 2699/4679 = 57.7%
+
+--- B. Intensity trend (Fig. 2B) ---
+[B_batches] 36 batch means from 2597 quantified MB-positive females of the five unselected lines; 31 residual df
+[B_breakpoint] generation 15.50 (profile 95% interval 12.50 to 28.25)
+[B_slope] +0.0582 log10 units per generation (SE 0.0079), t = 7.37, p = 2.71e-08
+[B_plateau] 1.306 log10(intensity + 1) (95% CI 1.11-1.50), line-averaged at generation 30; at generation 3 0.579
+[B_fit] weighted R2 = 0.681; straight line slope +0.0362, R2 = 0.631; segmented vs straight line F(1,31) = 4.85, p = 0.0351
+[B_unit_check] in-panel cut on log10(intensity + 1) = 0.256 ; on log10(intensity) = -0.094
+
+--- C. Infection classes (Fig. 2C, 2D) ---
+[C_n] 5362 quantified positives (2826 females, 2524 males, 12 sex not recorded)
+[C_high_Female] Females: log-odds +0.1318 per generation (SE 0.0093), OR 1.141 (1.120-1.162), p = 1.44e-45, n = 2826
+[C_high_Male] Males: log-odds +0.1179 per generation (SE 0.0088), OR 1.125 (1.106-1.145), p = 5.26e-41, n = 2524
+[C_period_median] median relative quantity 4.77 (IQR 0.64-28.12, n = 2071) vs 21.87 (IQR 5.34-70.64, n = 3291); U = 2191323, p = 1.14e-107
+[C_period_high] high share 1497/2071 = 72.3% vs 3135/3291 = 95.3%; OR 0.130 (0.107-0.157), Fisher p = 5.46e-125
+[C_class_counts] Incipient 164; Low 566; High 4632
+
+--- D. Larval development, pupation, feeding, eggs, wing (Fig. 3A-D, 3H) ---
+[D_dev_mb] development, MB status: F(1,7.0) = 0.01, p = 0.9112
+[D_dev_int] development, design x MB: F(1,7.0) = 0.00, p = 0.9899
+[D_dev_means] MFS- 10.59 d; RI- 10.90 d; MFS+ 10.64 d; RI+ 10.93 d
+[D_dev_MFS] MFS, MB+ minus MB-: +0.042 d (-1.275 to 1.360), Holm p = 1.0000
+[D_dev_RI] RI, MB+ minus MB-: +0.034 d (-1.284 to 1.351), Holm p = 1.0000
+[D_dev_n] 6031 larvae that pupated in 12 trays; var(tray) = 0.319, residual = 1.423
+[D_pup_int] pupation, design x MB: chi2(1) = 6.73, p = 0.0095; MB: chi2(1) = 3.85, p = 0.0498
+[D_pup_MFS] MFS, MB+ vs MB- odds ratio 0.73 (0.15-3.46), Holm p = 0.6505
+[D_pup_RI] RI, MB+ vs MB- odds ratio 9.75 (1.95-48.90), Holm p = 0.0031
+[D_pup_rates] RI- 1385/1600 = 86.6%; MFS- 1556/1600 = 97.2%; RI+ 1561/1600 = 97.6%; MFS+ 1529/1600 = 95.6%
+[D_pup_sd] sd(tray) = 0.81; singular = FALSE
+[D_pup_n] 6400 larvae set up in 12 trays
+[S3_total] 12000 larvae set up across all eight lines; 11418 pupae
+[S3_01] MFS+ rep 1 tray 1: 353/400 = 88.2% (84.7-91.0)
+[S3_02] MFS+ rep 1 tray 2: 389/400 = 97.2% (95.1-98.5)
+[S3_03] MFS+ rep 2 tray 2: 787/800 = 98.4% (97.2-99.0)
+[S3_04] MFS+ rep both tray all: 1529/1600 = 95.6% (94.4-96.5)
+[S3_05] MFS− rep 1 tray 1: 383/400 = 95.8% (93.3-97.3)
+[S3_06] MFS− rep 1 tray 2: 387/400 = 96.8% (94.5-98.1)
+[S3_07] MFS− rep 2 tray 2: 786/800 = 98.2% (97.1-99.0)
+[S3_08] MFS− rep both tray all: 1556/1600 = 97.2% (96.3-97.9)
+[S3_09] RI+ rep 1 tray 1: 397/400 = 99.2% (97.8-99.7)
+[S3_10] RI+ rep 1 tray 2: 398/400 = 99.5% (98.2-99.9)
+[S3_11] RI+ rep 2 tray 2: 766/800 = 95.8% (94.1-96.9)
+[S3_12] RI+ rep both tray all: 1561/1600 = 97.6% (96.7-98.2)
+[S3_13] RI− rep 1 tray 1: 300/400 = 75.0% (70.5-79.0)
+[S3_14] RI− rep 1 tray 2: 304/400 = 76.0% (71.6-79.9)
+[S3_15] RI− rep 2 tray 2: 781/800 = 97.6% (96.3-98.5)
+[S3_16] RI− rep both tray all: 1385/1600 = 86.6% (84.8-88.1)
+[S3_17] A rep 1 tray 1: 351/400 = 87.8% (84.2-90.6)
+[S3_18] A rep 1 tray 2: 398/400 = 99.5% (98.2-99.9)
+[S3_19] A rep 2 tray 2: 764/800 = 95.5% (93.8-96.7)
+[S3_20] A rep both tray all: 1513/1600 = 94.6% (93.3-95.6)
+[S3_21] B rep 1 tray 1: 395/400 = 98.8% (97.1-99.5)
+[S3_22] B rep 1 tray 2: 398/400 = 99.5% (98.2-99.9)
+[S3_23] B rep both tray all: 793/800 = 99.1% (98.2-99.6)
+[S3_24] C rep 1 tray 1: 379/400 = 94.8% (92.1-96.5)
+[S3_25] C rep 1 tray 2: 389/400 = 97.2% (95.1-98.5)
+[S3_26] C rep 2 tray 2: 764/800 = 95.5% (93.8-96.7)
+[S3_27] C rep both tray all: 1532/1600 = 95.8% (94.6-96.6)
+[S3_28] D rep 1 tray 1: 387/400 = 96.8% (94.5-98.1)
+[S3_29] D rep 1 tray 2: 381/400 = 95.2% (92.7-96.9)
+[S3_30] D rep 2 tray 2: 781/800 = 97.6% (96.3-98.5)
+[S3_31] D rep both tray all: 1549/1600 = 96.8% (95.8-97.6)
+[S3_agree] rows with a pupation day: 11418; with pupae entry = 1: 11418; both: 11418
+[D_feed_n] 1313 females in 8 cages (replicate 2)
+[D_feed_fit] R2 = 0.306; F(3,4) = 0.59, p = 0.6547; MB p = 0.7393; design x MB p = 0.2790
+[D_feed_MFS] MFS, MB+ minus MB-: -11.8 points (-63.4 to 39.9), p = 0.5613
+[D_feed_RI] RI, MB+ minus MB-: +21.2 points (-30.5 to 72.8), p = 0.3190
+[S4f_01] RI+ cage C1: 91/138 = 65.9%
+[S4f_02] RI+ cage C2: 83/171 = 48.5%
+[S4f_03] RI− cage C1: 38/138 = 27.5%
+[S4f_04] RI− cage C2: 79/177 = 44.6%
+[S4f_05] MFS+ cage C1: 31/157 = 19.7%
+[S4f_06] MFS+ cage C2: 107/195 = 54.9%
+[S4f_07] MFS− cage C1: 54/160 = 33.8%
+[S4f_08] MFS− cage C2: 114/177 = 64.4%
+[D_egg_fit] eggs per female, replicate-2 cages (n = 8, 5 residual df): R2 = 0.260, F(2,5) = 0.88, p = 0.4705
+[D_egg_int] with interaction (4 residual df): MB p = 0.3155, design p = 0.4309, MB x design p = 0.2393
+[D_egg_mb] MB+ vs MB-: -3.17 eggs per female (SE 3.01; 95% CI -10.91 to 4.56), p = 0.3399
+[D_egg_design] RI vs MFS: +2.42 eggs per female (SE 3.01), p = 0.4573
+[D_egg_totals] replicate 1: 11,520 eggs from 720 females; replicate 2: 11,484 eggs from 1311 females
+[S4e_01] MFS+ rep 1 cage 1: 2400 / 186 = 12.90
+[S4e_02] MFS+ rep 2 cage 1: 566 / 157 = 3.61
+[S4e_03] MFS+ rep 2 cage 2: 983 / 195 = 5.04
+[S4e_04] MFS− rep 1 cage 1: 2810 / 186 = 15.11
+[S4e_05] MFS− rep 2 cage 1: 1561 / 160 = 9.76
+[S4e_06] MFS− rep 2 cage 2: 2243 / 174 = 12.89
+[S4e_07] RI+ rep 1 cage 1: 3100 / 178 = 17.42
+[S4e_08] RI+ rep 2 cage 1: 1895 / 138 = 13.73
+[S4e_09] RI+ rep 2 cage 2: 1275 / 172 = 7.41
+[S4e_10] RI− rep 1 cage 1: 3210 / 170 = 18.88
+[S4e_11] RI− rep 2 cage 1: 1950 / 138 = 14.13
+[S4e_12] RI− rep 2 cage 2: 1011 / 177 = 5.71
+[D_wing_fit] 201 wings (50 RI-, 51 MFS-, 50 RI+, 50 MFS+); R2 = 0.069, F(3,197) = 4.84, p = 0.0029
+[D_wing_int] design x MB: F(1,197) = 5.03, p = 0.0260
+[D_wing_MFS] MFS, MB+ minus MB-: +0.097 mm (95% CI +0.038 to +0.155), Holm p = 4.62e-04
+[D_wing_RI] RI, MB+ minus MB-: +0.015 mm (95% CI -0.044 to +0.073), Holm p = 0.5709
+[D_wing_int_est] interaction contrast (MB effect in RI minus in MFS): -0.082 mm
+
+--- E. Survival (Fig. 3E, 3F) ---
+[E_n] 2394 females, 2394 deaths, 0 censored, 28 cages
+[E_sexes] records by replicate and sex (females analysed): rep1 0 F / 0 M; rep2 2394 F / 0 M
+[E_median] median female lifespan: MB- 12 d, MB+ 12 d; log-rank test stratified by replicate chi2(1) = 0.68, P = 0.4100 (cage clustering ignored; see Cox sensitivity below)
+[E_median_lines] A 12; C 11; D 11; MFS− 13; MFS+ 14; RI− 11; RI+ 12
+[E_median_range] MB+ line median range 11-14 d
+[F_paired] fed 13.88 d vs unfed 10.75 d; paired difference +3.12 d (95% CI 2.00-4.25); t(7) = 6.55, P = 3.18e-04
+[F_n] 1313 females in 16 cages (8 matched line x cage pairs); fed cages 597 females, unfed cages 716 females
+[E_cox_unstrat] sensitivity Cox, cage-clustered, sex-unstratified: MB+ vs MB- HR 0.96 (0.68-1.35), p = 0.81; Schoenfeld global p = 0.4524
+[E_cox_strat] sensitivity Cox, cage-clustered, sex-stratified: MB+ vs MB- HR 0.96 (0.68-1.35), p = 0.81; Schoenfeld global p = 0.4524
+[F_cox] sensitivity Cox, cage-clustered: fed vs unfed HR 0.63 (0.45-0.88), p = 0.0069; MB p = 0.28; feeding x MB p = 0.57; Schoenfeld global p = 3.48e-07
+[S5_dev] MB+ mean 10.688 (range 10.048-11.245); MB- 10.487 and 10.850; difference +0.019; Welch p = 0.94; Mann-Whitney p = 1.00
+[S5_pup] MB+ mean 96.562 (range 94.562-99.125); MB- 97.250 and 86.562; difference +4.656; Welch p = 0.54; Mann-Whitney p = 0.64
+[S5_surv] MB+ mean 12.000 (range 11.000-14.000); MB- 13.000 and 11.000; difference +0.000; Welch p = 1.00; Mann-Whitney p = 1.00
+[S5_wing] MB+ mean 2.962 (range 2.853-3.047); MB- 2.913 and 2.959; difference +0.026; Welch p = 0.52; Mann-Whitney p = 0.64
+[S5_inside] MB- line values inside the MB+ range: 7 of 8 (dev, pup, survival, wing)
+[S6_MFS+] dev 10.80 d; pupation 95.6%; median lifespan 14 d; wing 3.009 mm
+[S6_MFS−] dev 10.49 d; pupation 97.2%; median lifespan 13 d; wing 2.913 mm
+[S6_RI+] dev 10.86 d; pupation 97.6%; median lifespan 12 d; wing 2.974 mm
+[S6_RI−] dev 10.85 d; pupation 86.6%; median lifespan 11 d; wing 2.959 mm
+[S6_A] dev 11.25 d; pupation 94.6%; median lifespan 12 d; wing 2.853 mm
+[S6_B] dev 10.33 d; pupation 99.1%; median lifespan NA d; wing 2.987 mm
+[S6_C] dev 10.05 d; pupation 95.8%; median lifespan 11 d; wing 2.901 mm
+[S6_D] dev 10.85 d; pupation 96.8%; median lifespan 11 d; wing 3.047 mm
+[S6g_1] MFS+: dev 10.8 (10.74-10.86); pupation 95.6 (94.44-96.47); feeding 39.2 (34.25-44.39); median lifespan 14 (13-14); wing 3.01 (2.973-3.046)
+[S6g_2] MFS−: dev 10.5 (10.41-10.56); pupation 97.2 (96.33-97.95); feeding 49.6 (44.25-54.87); median lifespan 13 (12-13); wing 2.91 (2.865-2.960)
+[S6g_3] RI+: dev 10.9 (10.79-10.93); pupation 97.6 (96.69-98.21); feeding 56.3 (50.74-61.73); median lifespan 12 (11-12); wing 2.97 (2.949-2.999)
+[S6g_4] RI−: dev 10.8 (10.77-10.92); pupation 86.6 (84.80-88.15); feeding 37.1 (31.99-42.60); median lifespan 11 (10-11); wing 2.96 (2.925-2.993)
+[S6g_5] Lines A-D: dev 10.7 (10.62-10.69); pupation 96.2 (95.66-96.67); feeding 45.4 (42.47-48.40); median lifespan 11 (11-12); wing 2.95 (2.927-2.967)
+
+--- F. Intensity by sex at the day-17 census (Fig. 3G) ---
+[G_n] 497 infected mosquitoes from 6 MB-positive colonies at the day-17 census (225 females, 272 males)
+[G_sex] females minus males +0.618 log10 (SE 0.057; 95% CI 0.507 to 0.730), F(1,493.5) = 118.1, p = 8.35e-25
+[G_var] colony variance 0.022, residual 0.390
+[G_wilcoxon] paired Wilcoxon on the six colony means: V = 21, p = 0.031 (females higher in 6 of 6 colonies)
+[G_medians] median relative quantity: females 1.0, males 0.1
+
+--- G. Reciprocal crosses and transmission (Fig. 4A-C, Table S7, Figs S1-S2) ---
+[H_cell_1] both infected, daughters: 19/20 = 95.0% (Wilson 76.4-99.1%)
+[H_cell_2] both infected, sons: 13/20 = 65.0% (Wilson 43.3-81.9%)
+[H_cell_3] mother only, daughters: 20/20 = 100.0% (Wilson 83.9-100.0%)
+[H_cell_4] mother only, sons: 5/20 = 25.0% (Wilson 11.2-46.9%)
+[H_cell_5] father only, daughters: 7/20 = 35.0% (Wilson 18.1-56.7%)
+[H_cell_6] father only, sons: 9/20 = 45.0% (Wilson 25.8-65.8%)
+[H_cell_7] neither, daughters: 12/20 = 60.0% (Wilson 38.7-78.1%)
+[H_cell_8] neither, sons: 2/20 = 10.0% (Wilson 2.8-30.1%)
+[H_int] cross x sex interaction: chi2(3) = 23.42, p = 3.31e-05
+[H_mothers] infected mothers: daughters 39/40 = 97.5% vs sons 18/40 = 45.0%; OR 45.46, Fisher p = 1.35e-07
+[S7_1] both infected vs mother only: 80.0% vs 62.5%, Holm p = 0.2749
+[S7_2] both infected vs father only: 80.0% vs 40.0%, Holm p = 0.0026
+[S7_3] both infected vs neither: 80.0% vs 35.0%, Holm p = 0.0006
+[S7_4] mother only vs father only: 62.5% vs 40.0%, Holm p = 0.2187
+[S7_5] mother only vs neither: 62.5% vs 35.0%, Holm p = 0.0988
+[S7_6] father only vs neither: 40.0% vs 35.0%, Holm p = 0.8176
+[H_maternal] infected mother 57/80 = 71.2% vs uninfected mother 30/80 = 37.5%; crude OR 4.09 (2.03-8.47), Pearson chi2(1) = 18.37, p = 1.82e-05
+[H_maternal_woolf] maternal OR (Woolf) 4.13 (2.13-8.01)
+[H_maternal_glm] mother, adjusted for father: OR 4.22 (2.16-8.26); LR chi2(1) = 19.02, p = 1.30e-05
+[H_paternal_glm] father, adjusted for mother: OR 1.68 (0.86-3.27); LR chi2(1) = 2.31, p = 0.13
+[H_paternal] infected father 48/80 = 60.0% vs uninfected father 39/80 = 48.8%; OR 1.58 (0.84-2.95), Fisher p = 0.20
+[I_rates] maternal transmission to sons: lower benchmark 0.45 (infected mothers, sons), upper benchmark 0.65 (best cross, sons)
+[I_above_lower] male prevalence exceeded the lower benchmark in 24 of 25 generations (G2-G26); mean excess 29.3 points
+[I_above_upper] male prevalence exceeded the upper benchmark in 22 of 25 generations; mean excess 16.3 points
+[I_traj] founder-colony female trajectory (Fig. 4A): see the Figure 4A output above
+[J_MGM_daughters] mother's mother, daughters: +31.9 pts (95% CI +16.3 to +45.6; 62/80 vs 31/68), Fisher p = 7.96e-05
+[J_MGM_sons] mother's mother, sons: -25.9 pts (95% CI -39.8 to -10.4; 26/80 vs 45/77), Fisher p = 0.0013
+[J_MGM_z] mother's mother: sex interaction on the log-odds scale z = +5.03, p = 4.96e-07
+[J_MGF_daughters] mother's father, daughters: +10.8 pts (95% CI -4.7 to +25.7; 53/78 vs 40/70), Fisher p = 0.2330
+[J_MGF_sons] mother's father, sons: +9.5 pts (95% CI -6.0 to +24.3; 39/78 vs 32/79), Fisher p = 0.2634
+[J_MGF_z] mother's father: sex interaction on the log-odds scale z = +0.17, p = 0.8674
+[J_PGM_daughters] father's mother, daughters: -0.7 pts (95% CI -15.9 to +14.7; 50/80 vs 43/68), Fisher p = 1.0000
+[J_PGM_sons] father's mother, sons: +7.2 pts (95% CI -8.2 to +22.1; 39/80 vs 32/77), Fisher p = 0.4235
+[J_PGM_z] father's mother: sex interaction on the log-odds scale z = -0.68, p = 0.4963
+[J_PGF_daughters] father's father, daughters: +0.0 pts (95% CI -15.3 to +15.2; 44/70 vs 49/78), Fisher p = 1.0000
+[J_PGF_sons] father's father, sons: +3.2 pts (95% CI -12.1 to +18.3; 37/79 vs 34/78), Fisher p = 0.7492
+[J_PGF_z] father's father: sex interaction on the log-odds scale z = -0.28, p = 0.7820
+[K_mother_daughters] mother group prevalence vs daughters infection: r = +0.283 (95% CI +0.127 to +0.425), p = 5.02e-04, n = 148
+[K_mother_sons] mother group prevalence vs sons infection: r = -0.281 (95% CI -0.420 to -0.131), p = 3.56e-04, n = 157
+[K_father_daughters] father group prevalence vs daughters infection: r = -0.006 (95% CI -0.167 to +0.155), p = 0.9413, n = 148
+[K_father_sons] father group prevalence vs sons infection: r = +0.063 (95% CI -0.095 to +0.217), p = 0.4351, n = 157
+
+--- H. Mating assay (Fig. 4D) ---
+[M_n] 264 screened (          |           female male |   unmated     72   60 |   mated       72   60); 148 infected, 148 quantified
+[M_int] mating x sex: chi2(1) = 0.115, p = 0.734
+[M_main] mating status (no interaction): chi2(1) = 0.985, p = 0.321
+[M_prev_female] females, mated vs virgin: 42/72 = 58.3% vs 39/72 = 54.2%; difference +4.2 pts (95% CI -11.8 to +19.8), Fisher p = 0.737
+[M_prev_male] males, mated vs virgin: 36/60 = 60.0% vs 31/60 = 51.7%; difference +8.3 pts (95% CI -9.2 to +25.2), Fisher p = 0.462
+[M_power] 72 per group, 80% power, baseline 0.542: detectable difference about 22.1 percentage points
+[M_int_female] females, mated minus virgin: -0.253 log10 (95% CI -0.451 to -0.055), Holm p = 0.0088
+[M_int_male] males, mated minus virgin: -0.152 log10 (95% CI -0.370 to +0.066), Holm p = 0.1163
+[M_fit] intensity model: n = 148, 144 residual df, R2 = 0.070, F(3,144) = 3.63, p = 0.0146
+[M_medians] median relative quantity: unmated female 8.0; unmated male 4.7; mated female 3.2; mated male 4.5
+[M_medians_pooled] median relative quantity pooled over sex: unmated 6.6; mated 3.5
+
+--- I. Second insectary (Table S2) ---
+[T_note] No Mbita workbook was supplied; Table S2 and the Mbita numbers in the text could not be recomputed and are carried over unchanged from the source documents.
+
+Statistics values written to /tmp/run1/out/statistics_values.csv 
+[FIG1_plotted] 12795 mosquitoes on 87 screening occasions, generations 1 to 36 (plotted subset of Figure 1)
+           line generation positive screened prevalence
+ Founder colony         32      240      280       85.7
+         Line A         31      125      149       83.9
+         Line B         36       25       40       62.5
+         Line C         36       21       40       52.5
+         Line D         36       18       40       45.0
+           MFS+         34       39       40       97.5
+            RI+         36       36       40       90.0
+
+plateau model (females, unselected lines, G1-30)
+  breakpoint   G15.5  (95% CI 12.5-28.2)
+  rise before  +0.0582 log10 per generation (SE 0.0079, t = 7.37, p = 2.71e-08)
+
+pooled G26-30 pooled, unselected females: n = 88, mean 0.91
+
+high-intensity share by sex and period
+    sex period    n high
+ Female  G1-12 1055 75.7
+ Female G13-25 1542 95.9
+ Female G26-30  229 95.6
+   Male  G1-12 1004 68.4
+   Male G13-25 1396 95.1
+   Male G26-30  124 87.9
+
+Figure 4A colony trajectory: female founder-colony data, 4595 mosquitoes across 27 generations.
+  Fitted generation odds ratio = 1.092 (95% CI 1.083–1.102), p = 2.797e-86.
+  Maternal-only expectation uses 97.5% transmission per generation, starting from observed generation 1 odds.
+  daughters  vs mother   r = +0.283  [+0.127, +0.425]  P = 0.0005
+  sons       vs mother   r = -0.281  [-0.420, -0.131]  P = 0.0004
+  daughters  vs father   r = -0.006  [-0.167, +0.155]  P = 0.9413
+  sons       vs father   r = +0.063  [-0.095, +0.217]  P = 0.4351
