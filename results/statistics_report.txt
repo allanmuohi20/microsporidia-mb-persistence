@@ -19,9 +19,9 @@ MODEL DESIGN, MODEL SUMMARIES AND FURTHER TESTS
       cqS7           effS7            sex            line        generation   
  Min.   : 0.00   Min.   :0.0000   Female:6289   Founder:9366   Min.   : 1.00  
  1st Qu.: 0.00   1st Qu.:0.0000   Male  :6174   A      : 929   1st Qu.: 7.00  
- Median :21.91   Median :0.8340   NA's  :  92   B      : 649   Median :16.00  
- Mean   :13.63   Mean   :0.5124                 C      : 531   Mean   :15.87  
- 3rd Qu.:23.87   3rd Qu.:0.9233                 D      : 416   3rd Qu.:24.00  
+ Median :21.91   Median :0.8340   NA's  :  92   B      : 531   Median :16.00  
+ Mean   :13.63   Mean   :0.5124                 C      : 416   Mean   :15.87  
+ 3rd Qu.:23.87   3rd Qu.:0.9233                 D      : 649   3rd Qu.:24.00  
  Max.   :33.12   Max.   :1.0866                 MFS    : 287   Max.   :32.00  
  NA's   :714     NA's   :714                    RI     : 377                  
  generation_label   valid_qpcr        log_ratio          intensity       
@@ -43,9 +43,9 @@ MODEL DESIGN, MODEL SUMMARIES AND FURTHER TESTS
      line    n
 1 Founder 9366
 2       A  929
-3       B  649
-4       C  531
-5       D  416
+3       B  531
+4       C  416
+5       D  649
 6     MFS  287
 7      RI  377
      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
@@ -135,8 +135,8 @@ DEVELOPMENT SUBSETS
 ADULT SURVIVAL SUBSETS (PANEL E: BOTH REPLICATES; PANEL F: REPLICATE 2)
   Colony replicate    sex   n
 1 Line A         2 Female 359
-2 Line C         2 Female 332
-3 Line D         2 Female 390
+2 Line B         2 Female 332
+3 Line C         2 Female 390
 4   MFS-         2 Female 337
 5   MFS+         2 Female 352
 6    RI-         2 Female 315
@@ -158,9 +158,9 @@ Coefficients:
 (Intercept)  -0.155310   0.042602  -3.646 0.000267 ***
 line1         0.864615   0.054095  15.983  < 2e-16 ***
 line2        -0.606277   0.067485  -8.984  < 2e-16 ***
-line3         0.524501   0.087745   5.978 2.27e-09 ***
-line4        -0.750416   0.082772  -9.066  < 2e-16 ***
-line5        -0.608236   0.091542  -6.644 3.05e-11 ***
+line3        -0.750416   0.082772  -9.066  < 2e-16 ***
+line4        -0.608236   0.091542  -6.644 3.05e-11 ***
+line5         0.524501   0.087745   5.978 2.27e-09 ***
 line6         0.325787   0.116319   2.801 0.005098 ** 
 generation_c  0.078169   0.002832  27.604  < 2e-16 ***
 ---
@@ -187,9 +187,9 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
  line     prob      SE  df asymp.LCL asymp.UCL
  Founder 0.670 0.00564 Inf     0.659     0.681
  A       0.318 0.01520 Inf     0.289     0.349
- B       0.591 0.02400 Inf     0.544     0.637
- C       0.288 0.01900 Inf     0.252     0.326
- D       0.318 0.02260 Inf     0.275     0.364
+ B       0.288 0.01900 Inf     0.252     0.326
+ C       0.318 0.02260 Inf     0.275     0.364
+ D       0.591 0.02400 Inf     0.544     0.637
  MFS     0.543 0.03310 Inf     0.477     0.606
  RI      0.524 0.03110 Inf     0.463     0.584
 
@@ -197,25 +197,25 @@ Confidence level used: 0.95
 Intervals are back-transformed from the logit scale 
  contrast      odds.ratio     SE  df asymp.LCL asymp.UCL null z.ratio p.value
  Founder / A        4.353 0.3390 Inf     3.460     5.477    1  18.889 <0.0001
- Founder / B        1.405 0.1490 Inf     1.027     1.923    1   3.198  0.0234
- Founder / C        5.028 0.5030 Inf     3.745     6.751    1  16.156 <0.0001
- Founder / D        4.362 0.4860 Inf     3.141     6.057    1  13.223 <0.0001
+ Founder / B        5.028 0.5030 Inf     3.745     6.751    1  16.156 <0.0001
+ Founder / C        4.362 0.4860 Inf     3.141     6.057    1  13.223 <0.0001
+ Founder / D        1.405 0.1490 Inf     1.027     1.923    1   3.198  0.0234
  Founder / MFS      1.714 0.2370 Inf     1.140     2.577    1   3.896  0.0019
  Founder / RI       1.849 0.2420 Inf     1.257     2.720    1   4.694 <0.0001
- A / B              0.323 0.0376 Inf     0.229     0.455    1  -9.698 <0.0001
- A / C              1.155 0.1290 Inf     0.832     1.604    1   1.294  0.8549
- A / D              1.002 0.1210 Inf     0.702     1.430    1   0.016  1.0000
+ A / B              1.155 0.1290 Inf     0.832     1.604    1   1.294  0.8549
+ A / C              1.002 0.1210 Inf     0.702     1.430    1   0.016  1.0000
+ A / D              0.323 0.0376 Inf     0.229     0.455    1  -9.698 <0.0001
  A / MFS            0.394 0.0581 Inf     0.255     0.608    1  -6.321 <0.0001
  A / RI             0.425 0.0587 Inf     0.283     0.638    1  -6.197 <0.0001
- B / C              3.578 0.4620 Inf     2.446     5.235    1   9.882 <0.0001
- B / D              3.104 0.4240 Inf     2.074     4.645    1   8.285 <0.0001
- B / MFS            1.220 0.1970 Inf     0.758     1.963    1   1.231  0.8822
- B / RI             1.316 0.2000 Inf     0.840     2.061    1   1.804  0.5456
- C / D              0.867 0.1150 Inf     0.587     1.282    1  -1.073  0.9361
- C / MFS            0.341 0.0538 Inf     0.214     0.543    1  -6.821 <0.0001
- C / RI             0.368 0.0546 Inf     0.237     0.570    1  -6.739 <0.0001
- D / MFS            0.393 0.0645 Inf     0.242     0.638    1  -5.686 <0.0001
- D / RI             0.424 0.0657 Inf     0.268     0.670    1  -5.535 <0.0001
+ B / C              0.867 0.1150 Inf     0.587     1.282    1  -1.073  0.9361
+ B / D              0.279 0.0361 Inf     0.191     0.409    1  -9.882 <0.0001
+ B / MFS            0.341 0.0538 Inf     0.214     0.543    1  -6.821 <0.0001
+ B / RI             0.368 0.0546 Inf     0.237     0.570    1  -6.739 <0.0001
+ C / D              0.322 0.0440 Inf     0.215     0.482    1  -8.285 <0.0001
+ C / MFS            0.393 0.0645 Inf     0.242     0.638    1  -5.686 <0.0001
+ C / RI             0.424 0.0657 Inf     0.268     0.670    1  -5.535 <0.0001
+ D / MFS            1.220 0.1970 Inf     0.758     1.963    1   1.231  0.8822
+ D / RI             1.316 0.2000 Inf     0.840     2.061    1   1.804  0.5456
  MFS / RI           1.079 0.1910 Inf     0.639     1.820    1   0.427  0.9995
 
 Confidence level used: 0.95 
@@ -273,27 +273,27 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
  line    emmean     SE   df lower.CL upper.CL
  Founder  1.300 0.0155 5354    1.270    1.331
  A        1.473 0.0468 5354    1.381    1.564
- C        0.798 0.0650 5354    0.671    0.926
- D        0.677 0.0774 5354    0.525    0.829
+ B        0.798 0.0650 5354    0.671    0.926
+ C        0.677 0.0774 5354    0.525    0.829
  MFS      0.874 0.1120 5354    0.654    1.094
  RI       0.937 0.0758 5354    0.789    1.086
 
 Confidence level used: 0.95 
  contrast      estimate     SE   df lower.CL upper.CL t.ratio p.value
  Founder - A    -0.1723 0.0472 5354   -0.307 -0.03769  -3.649  0.0036
- Founder - C     0.5019 0.0629 5354    0.323  0.68107   7.983 <0.0001
- Founder - D     0.6233 0.0746 5354    0.411  0.83606   8.354 <0.0001
+ Founder - B     0.5019 0.0629 5354    0.323  0.68107   7.983 <0.0001
+ Founder - C     0.6233 0.0746 5354    0.411  0.83606   8.354 <0.0001
  Founder - MFS   0.4265 0.1100 5354    0.113  0.73970   3.881  0.0015
  Founder - RI    0.3629 0.0712 5354    0.160  0.56576   5.100 <0.0001
- A - C           0.6741 0.0756 5354    0.459  0.88958   8.919 <0.0001
- A - D           0.7956 0.0854 5354    0.552  1.03905   9.316 <0.0001
+ A - B           0.6741 0.0756 5354    0.459  0.88958   8.919 <0.0001
+ A - C           0.7956 0.0854 5354    0.552  1.03905   9.316 <0.0001
  A - MFS         0.5987 0.1170 5354    0.264  0.93343   5.099 <0.0001
  A - RI          0.5352 0.0822 5354    0.301  0.76942   6.512 <0.0001
- C - D           0.1215 0.0901 5354   -0.135  0.37827   1.349  0.7576
- C - MFS        -0.0754 0.1200 5354   -0.419  0.26774  -0.626  0.9891
- C - RI         -0.1389 0.0846 5354   -0.380  0.10211  -1.643  0.5698
- D - MFS        -0.1969 0.1250 5354   -0.553  0.15958  -1.575  0.6155
- D - RI         -0.2604 0.0903 5354   -0.518 -0.00301  -2.884  0.0455
+ B - C           0.1215 0.0901 5354   -0.135  0.37827   1.349  0.7576
+ B - MFS        -0.0754 0.1200 5354   -0.419  0.26774  -0.626  0.9891
+ B - RI         -0.1389 0.0846 5354   -0.380  0.10211  -1.643  0.5698
+ C - MFS        -0.1969 0.1250 5354   -0.553  0.15958  -1.575  0.6155
+ C - RI         -0.2604 0.0903 5354   -0.518 -0.00301  -2.884  0.0455
  MFS - RI       -0.0636 0.1200 5354   -0.405  0.27833  -0.530  0.9950
 
 Confidence level used: 0.95 
@@ -355,8 +355,8 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
  line        prob       SE  df asymp.LCL asymp.UCL
  Founder 1.50e-02 2.23e-03 Inf   0.01120    0.0200
  A       1.36e-02 9.53e-03 Inf   0.00340    0.0526
- C       3.00e-08 1.79e-05 Inf   0.00000    1.0000
- D       5.16e-02 4.98e-02 Inf   0.00733    0.2858
+ B       3.00e-08 1.79e-05 Inf   0.00000    1.0000
+ C       5.16e-02 4.98e-02 Inf   0.00733    0.2858
  MFS     6.00e-08 5.90e-05 Inf   0.00000    1.0000
  RI      5.44e-02 5.26e-02 Inf   0.00767    0.2996
 
@@ -364,19 +364,19 @@ Confidence level used: 0.95
 Intervals are back-transformed from the logit scale 
  contrast      odds.ratio       SE  df asymp.LCL asymp.UCL null z.ratio p.value
  Founder / A          1.1 1.00e+00 Inf   0.13651         9    1   0.137  1.0000
- Founder / C     435487.2 2.23e+08 Inf   0.00000       Inf    1   0.025  1.0000
- Founder / D          0.3 0.00e+00 Inf   0.01406         6    1  -1.213  0.8307
+ Founder / B     435487.2 2.23e+08 Inf   0.00000       Inf    1   0.025  1.0000
+ Founder / C          0.3 0.00e+00 Inf   0.01406         6    1  -1.213  0.8307
  Founder / MFS   242650.2 2.28e+08 Inf   0.00000       Inf    1   0.013  1.0000
  Founder / RI         0.3 0.00e+00 Inf   0.01293         5    1  -1.254  0.8097
- A / C           393889.2 2.02e+08 Inf   0.00000       Inf    1   0.025  1.0000
- A / D                0.3 0.00e+00 Inf   0.00745         9    1  -1.110  0.8775
+ A / B           393889.2 2.02e+08 Inf   0.00000       Inf    1   0.025  1.0000
+ A / C                0.3 0.00e+00 Inf   0.00745         9    1  -1.110  0.8775
  A / MFS         219472.1 2.07e+08 Inf   0.00000       Inf    1   0.013  1.0000
  A / RI               0.2 0.00e+00 Inf   0.00697         8    1  -1.152  0.8594
- C / D                0.0 0.00e+00 Inf   0.00000       Inf    1  -0.028  1.0000
- C / MFS              0.6 5.97e+02 Inf   0.00000       Inf    1  -0.001  1.0000
- C / RI               0.0 0.00e+00 Inf   0.00000       Inf    1  -0.028  1.0000
- D / MFS         866869.6 8.16e+08 Inf   0.00000       Inf    1   0.015  1.0000
- D / RI               0.9 1.00e+00 Inf   0.01650        54    1  -0.039  1.0000
+ B / C                0.0 0.00e+00 Inf   0.00000       Inf    1  -0.028  1.0000
+ B / MFS              0.6 5.97e+02 Inf   0.00000       Inf    1  -0.001  1.0000
+ B / RI               0.0 0.00e+00 Inf   0.00000       Inf    1  -0.028  1.0000
+ C / MFS         866869.7 8.16e+08 Inf   0.00000       Inf    1   0.015  1.0000
+ C / RI               0.9 1.00e+00 Inf   0.01650        54    1  -0.039  1.0000
  MFS / RI             0.0 0.00e+00 Inf   0.00000       Inf    1  -0.015  1.0000
 
 Confidence level used: 0.95 
@@ -427,8 +427,8 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
  line      prob      SE  df asymp.LCL asymp.UCL
  Founder 0.0815 0.00463 Inf    0.0729    0.0911
  A       0.0514 0.01660 Inf    0.0270    0.0955
- C       0.1600 0.04300 Inf    0.0924    0.2628
- D       0.1514 0.05490 Inf    0.0717    0.2919
+ B       0.1600 0.04300 Inf    0.0924    0.2628
+ C       0.1514 0.05490 Inf    0.0717    0.2919
  MFS     0.1323 0.08350 Inf    0.0354    0.3882
  RI      0.2153 0.05760 Inf    0.1234    0.3485
 
@@ -436,19 +436,19 @@ Confidence level used: 0.95
 Intervals are back-transformed from the logit scale 
  contrast      odds.ratio     SE  df asymp.LCL asymp.UCL null z.ratio p.value
  Founder / A        1.639 0.5720 Inf    0.6065     4.428    1   1.416  0.7173
- Founder / C        0.466 0.1550 Inf    0.1805     1.203    1  -2.294  0.1964
- Founder / D        0.498 0.2180 Inf    0.1425     1.737    1  -1.591  0.6045
+ Founder / B        0.466 0.1550 Inf    0.1805     1.203    1  -2.294  0.1964
+ Founder / C        0.498 0.2180 Inf    0.1425     1.737    1  -1.591  0.6045
  Founder / MFS      0.582 0.4280 Inf    0.0717     4.722    1  -0.737  0.9774
  Founder / RI       0.323 0.1150 Inf    0.1170     0.895    1  -3.162  0.0195
- A / C              0.284 0.1320 Inf    0.0757     1.068    1  -2.707  0.0738
- A / D              0.304 0.1650 Inf    0.0646     1.427    1  -2.195  0.2401
+ A / B              0.284 0.1320 Inf    0.0757     1.068    1  -2.707  0.0738
+ A / C              0.304 0.1650 Inf    0.0646     1.427    1  -2.195  0.2401
  A / MFS            0.355 0.2840 Inf    0.0363     3.479    1  -1.293  0.7892
  A / RI             0.197 0.0942 Inf    0.0507     0.769    1  -3.400  0.0088
- C / D              1.068 0.5600 Inf    0.2391     4.766    1   0.124  1.0000
- C / MFS            1.249 0.9840 Inf    0.1321    11.803    1   0.282  0.9998
- C / RI             0.694 0.3160 Inf    0.1897     2.540    1  -0.802  0.9672
- D / MFS            1.170 0.9770 Inf    0.1082    12.651    1   0.188  1.0000
- D / RI             0.650 0.3460 Inf    0.1426     2.965    1  -0.808  0.9661
+ B / C              1.068 0.5600 Inf    0.2391     4.766    1   0.124  1.0000
+ B / MFS            1.249 0.9840 Inf    0.1321    11.803    1   0.282  0.9998
+ B / RI             0.694 0.3160 Inf    0.1897     2.540    1  -0.802  0.9672
+ C / MFS            1.170 0.9770 Inf    0.1082    12.651    1   0.188  1.0000
+ C / RI             0.650 0.3460 Inf    0.1426     2.965    1  -0.808  0.9661
  MFS / RI           0.556 0.4410 Inf    0.0580     5.323    1  -0.741  0.9768
 
 Confidence level used: 0.95 
@@ -499,8 +499,8 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
  line     prob      SE  df asymp.LCL asymp.UCL
  Founder 0.901 0.00518 Inf     0.891     0.911
  A       0.933 0.01930 Inf     0.884     0.963
- C       0.816 0.04800 Inf     0.703     0.893
- D       0.791 0.06570 Inf     0.635     0.892
+ B       0.816 0.04800 Inf     0.703     0.893
+ C       0.791 0.06570 Inf     0.635     0.892
  MFS     0.836 0.09960 Inf     0.551     0.955
  RI      0.714 0.06650 Inf     0.568     0.825
 
@@ -508,19 +508,19 @@ Confidence level used: 0.95
 Intervals are back-transformed from the logit scale 
  contrast      odds.ratio    SE  df asymp.LCL asymp.UCL null z.ratio p.value
  Founder / A        0.651 0.207 Inf    0.2631      1.61    1  -1.350  0.7570
- Founder / C        2.058 0.682 Inf    0.8003      5.29    1   2.178  0.2482
- Founder / D        2.411 0.986 Inf    0.7516      7.73    1   2.152  0.2609
+ Founder / B        2.058 0.682 Inf    0.8003      5.29    1   2.178  0.2482
+ Founder / C        2.411 0.986 Inf    0.7516      7.73    1   2.152  0.2609
  Founder / MFS      1.791 1.310 Inf    0.2215     14.48    1   0.795  0.9685
  Founder / RI       3.667 1.250 Inf    1.3871      9.70    1   3.809  0.0019
- A / C              3.161 1.400 Inf    0.8943     11.17    1   2.598  0.0978
- A / D              3.703 1.860 Inf    0.8872     15.46    1   2.611  0.0945
+ A / B              3.161 1.400 Inf    0.8943     11.17    1   2.598  0.0978
+ A / C              3.703 1.860 Inf    0.8872     15.46    1   2.611  0.0945
  A / MFS            2.751 2.170 Inf    0.2911     25.99    1   1.284  0.7940
  A / RI             5.633 2.510 Inf    1.5822     20.05    1   3.879  0.0015
- C / D              1.172 0.589 Inf    0.2797      4.91    1   0.315  0.9996
- C / MFS            0.870 0.686 Inf    0.0920      8.23    1  -0.176  1.0000
- C / RI             1.782 0.794 Inf    0.5003      6.35    1   1.296  0.7874
- D / MFS            0.743 0.610 Inf    0.0715      7.71    1  -0.362  0.9992
- D / RI             1.521 0.762 Inf    0.3648      6.34    1   0.837  0.9606
+ B / C              1.172 0.589 Inf    0.2797      4.91    1   0.315  0.9996
+ B / MFS            0.870 0.686 Inf    0.0920      8.23    1  -0.176  1.0000
+ B / RI             1.782 0.794 Inf    0.5003      6.35    1   1.296  0.7874
+ C / MFS            0.743 0.610 Inf    0.0715      7.71    1  -0.362  0.9992
+ C / RI             1.521 0.762 Inf    0.3648      6.34    1   0.837  0.9606
  MFS / RI           2.048 1.610 Inf    0.2173     19.30    1   0.910  0.9440
 
 Confidence level used: 0.95 
@@ -863,10 +863,10 @@ Number of obs: 1313, groups:  cage, 16
 
 Fixed effects:
             Estimate Std. Error z value Pr(>|z|)
-(Intercept) -0.11950    4.89923  -0.024    0.981
-design1     -0.04787    4.89917  -0.010    0.992
-mb1         -0.03976    4.89922  -0.008    0.994
-design1:mb1  0.18361    4.89919   0.037    0.970
+(Intercept) -0.11950    4.90113  -0.024    0.981
+design1     -0.04787    4.90111  -0.010    0.992
+mb1         -0.03976    4.90115  -0.008    0.994
+design1:mb1  0.18361    4.90115   0.037    0.970
 
 Correlation of Fixed Effects:
             (Intr) desgn1 mb1  
@@ -886,19 +886,19 @@ design:mb   0.0014  1     0.9701
 [1] FALSE
 design = MFS:
  mb   prob   SE  df asymp.LCL asymp.UCL
- MB- 0.494 2.46 Inf  4.05e-09         1
- MB+ 0.423 2.39 Inf  3.32e-09         1
+ MB- 0.494 2.46 Inf  4.02e-09         1
+ MB+ 0.423 2.39 Inf  3.29e-09         1
 
 design = RI:
  mb   prob   SE  df asymp.LCL asymp.UCL
- MB- 0.427 2.39 Inf  3.65e-09         1
- MB+ 0.538 2.43 Inf  5.50e-09         1
+ MB- 0.427 2.39 Inf  3.62e-09         1
+ MB+ 0.538 2.43 Inf  5.45e-09         1
 
 Confidence level used: 0.95 
 Intervals are back-transformed from the logit scale 
  contrast      design odds.ratio    SE  df asymp.LCL asymp.UCL null z.ratio
- (MB-) / (MB+) MFS          1.33 18.50 Inf  3.98e-14  4.47e+13    1   0.021
- (MB-) / (MB+) RI           0.64  8.84 Inf  2.26e-14  1.81e+13    1  -0.032
+ (MB-) / (MB+) MFS          1.33 18.50 Inf  3.93e-14  4.53e+13    1   0.021
+ (MB-) / (MB+) RI           0.64  8.84 Inf  2.23e-14  1.83e+13    1  -0.032
  p.value
   1.0000
   1.0000
@@ -910,19 +910,19 @@ P value adjustment: holm method for 2 tests
 Tests are performed on the log odds ratio scale 
 mb = MB-:
  design  prob   SE  df asymp.LCL asymp.UCL
- MFS    0.494 2.46 Inf  4.05e-09         1
- RI     0.427 2.39 Inf  3.65e-09         1
+ MFS    0.494 2.46 Inf  4.02e-09         1
+ RI     0.427 2.39 Inf  3.62e-09         1
 
 mb = MB+:
  design  prob   SE  df asymp.LCL asymp.UCL
- MFS    0.423 2.39 Inf  3.32e-09         1
- RI     0.538 2.43 Inf  5.50e-09         1
+ MFS    0.423 2.39 Inf  3.29e-09         1
+ RI     0.538 2.43 Inf  5.45e-09         1
 
 Confidence level used: 0.95 
 Intervals are back-transformed from the logit scale 
  contrast mb  odds.ratio    SE  df asymp.LCL asymp.UCL null z.ratio p.value
- MFS / RI MB-      1.312 18.20 Inf  4.17e-14  4.13e+13    1   0.020  1.0000
- MFS / RI MB+      0.629  8.72 Inf  2.09e-14  1.90e+13    1  -0.033  1.0000
+ MFS / RI MB-      1.312 18.20 Inf  4.12e-14  4.18e+13    1   0.020  1.0000
+ MFS / RI MB+      0.629  8.72 Inf  2.06e-14  1.92e+13    1  -0.033  1.0000
 
 Confidence level used: 0.95 
 Conf-level adjustment: bonferroni method for 2 estimates 
@@ -937,8 +937,8 @@ Both models await verified replicate 1 cage records.
   Colony mb    Median n_replicates females
   <fct>  <fct>  <dbl>        <int>   <int>
 1 Line A MB+       12            1     359
-2 Line C MB+       11            1     332
-3 Line D MB+       11            1     390
+2 Line B MB+       11            1     332
+3 Line C MB+       11            1     390
 4 MFS-   MB-       13            1     337
 5 MFS+   MB+       14            1     352
 6 RI-    MB-       11            1     315
@@ -1161,9 +1161,9 @@ Coefficients:
 (Intercept) 18.004804   0.113842 158.156  < 2e-16 ***
 log_density  0.666921   0.115160   5.791 1.03e-08 ***
 Colony1      0.002701   0.264275   0.010   0.9918    
-Colony2      0.186048   0.223712   0.832   0.4059    
-Colony3      0.117045   0.208469   0.561   0.5747    
-Colony4     -0.659401   0.191332  -3.446   0.0006 ***
+Colony2      0.117045   0.208469   0.561   0.5747    
+Colony3     -0.659401   0.191332  -3.446   0.0006 ***
+Colony4      0.186048   0.223712   0.832   0.4059    
 Colony5      0.395132   0.192395   2.054   0.0403 *  
 sex1         1.093210   0.105992  10.314  < 2e-16 ***
 ---
@@ -1187,30 +1187,30 @@ Residuals   4841.0 753
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
  Colony emmean    SE  df lower.CL upper.CL
  A        18.4 0.304 753     17.8     19.0
- B        18.6 0.249 753     18.1     19.1
- C        18.5 0.229 753     18.1     19.0
- D        17.8 0.205 753     17.4     18.2
+ B        18.5 0.229 753     18.1     19.0
+ C        17.8 0.205 753     17.4     18.2
+ D        18.6 0.249 753     18.1     19.1
  MFS+     18.8 0.207 753     18.4     19.2
  RI+      18.4 0.210 753     18.0     18.8
 
 Results are averaged over the levels of: sex 
 Confidence level used: 0.95 
  contrast       estimate    SE  df lower.CL upper.CL t.ratio p.value
- A - B           -0.1833 0.390 753  -1.2975    0.931  -0.470  0.9971
- A - C           -0.1143 0.377 753  -1.1918    0.963  -0.303  0.9997
- A - D            0.6621 0.364 753  -0.3770    1.701   1.821  0.4531
- A - (MFS+)      -0.3924 0.364 753  -1.4334    0.648  -1.077  0.8905
- A - (RI+)        0.0442 0.368 753  -1.0075    1.096   0.120  1.0000
- B - C            0.0690 0.336 753  -0.8901    1.028   0.206  0.9999
- B - D            0.8454 0.320 753  -0.0699    1.761   2.639  0.0893
- B - (MFS+)      -0.2091 0.321 753  -1.1270    0.709  -0.651  0.9870
- B - (RI+)        0.2276 0.325 753  -0.7001    1.155   0.701  0.9818
- C - D            0.7764 0.304 753  -0.0929    1.646   2.552  0.1108
- C - (MFS+)      -0.2781 0.305 753  -1.1508    0.595  -0.910  0.9439
- C - (RI+)        0.1586 0.309 753  -0.7254    1.043   0.513  0.9957
- D - (MFS+)      -1.0545 0.287 753  -1.8743   -0.235  -3.675  0.0035
- D - (RI+)       -0.6179 0.293 753  -1.4537    0.218  -2.112  0.2821
- (MFS+) - (RI+)   0.4367 0.294 753  -0.4025    1.276   1.487  0.6730
+ A - B           -0.1143 0.377 753  -1.1918   0.9631  -0.303  0.9997
+ A - C            0.6621 0.364 753  -0.3770   1.7012   1.821  0.4531
+ A - D           -0.1833 0.390 753  -1.2975   0.9308  -0.470  0.9971
+ A - (MFS+)      -0.3924 0.364 753  -1.4334   0.6485  -1.077  0.8905
+ A - (RI+)        0.0442 0.368 753  -1.0075   1.0960   0.120  1.0000
+ B - C            0.7764 0.304 753  -0.0929   1.6458   2.552  0.1108
+ B - D           -0.0690 0.336 753  -1.0281   0.8901  -0.206  0.9999
+ B - (MFS+)      -0.2781 0.305 753  -1.1508   0.5947  -0.910  0.9439
+ B - (RI+)        0.1586 0.309 753  -0.7254   1.0425   0.513  0.9957
+ C - D           -0.8454 0.320 753  -1.7608   0.0699  -2.639  0.0893
+ C - (MFS+)      -1.0545 0.287 753  -1.8743  -0.2348  -3.675  0.0035
+ C - (RI+)       -0.6179 0.293 753  -1.4537   0.2180  -2.112  0.2821
+ D - (MFS+)      -0.2091 0.321 753  -1.1270   0.7088  -0.651  0.9870
+ D - (RI+)        0.2276 0.325 753  -0.7001   1.1553   0.701  0.9818
+ (MFS+) - (RI+)   0.4367 0.294 753  -0.4025   1.2758   1.487  0.6730
 
 Results are averaged over the levels of: sex 
 Confidence level used: 0.95 
@@ -1238,7 +1238,7 @@ lm(formula = mean_wing ~ mean_density, data = wing_density)
 
 Residuals:
        1        2        3        4        5        6 
--0.04743  0.05822 -0.03826 -0.02046  0.02478  0.02315 
+-0.04743 -0.03826 -0.02046  0.05822  0.02478  0.02315 
 
 Coefficients:
              Estimate Std. Error t value Pr(>|t|)    
@@ -1463,27 +1463,27 @@ MANUSCRIPT AND SUPPLEMENT STATISTICS
 [A_gen_LR] generation: chi2(1) = 850.48, p = 5.71e-187
 [A_pop_LR] population: chi2(6) = 599.46, p = 3.05e-126
 [A_gen_slope] log-odds +0.07817 per generation (SE 0.00283; 95% CI 0.0726 to 0.0837); OR 1.0813 (1.0753-1.0873)
-[A_adj_prev] Founder 67.0% (65.9-68.1); A 31.8% (28.9-34.9); B 59.1% (54.4-63.7); C 28.8% (25.2-32.6); D 31.8% (27.5-36.4); MFS+ 54.3% (47.7-60.6); RI+ 52.4% (46.3-58.4)
+[A_adj_prev] Founder 67.0% (65.9-68.1); A 31.8% (28.9-34.9); B 28.8% (25.2-32.6); C 31.8% (27.5-36.4); D 59.1% (54.4-63.7); MFS+ 54.3% (47.7-60.6); RI+ 52.4% (46.3-58.4)
 [S1_01] Founder vs A: OR 4.35 (3.46-5.48), Tukey p = <0.0001
-[S1_02] Founder vs B: OR 1.41 (1.03-1.92), Tukey p = 0.0234
-[S1_03] Founder vs C: OR 5.03 (3.74-6.75), Tukey p = <0.0001
-[S1_04] Founder vs D: OR 4.36 (3.14-6.06), Tukey p = <0.0001
+[S1_02] Founder vs B: OR 5.03 (3.74-6.75), Tukey p = <0.0001
+[S1_03] Founder vs C: OR 4.36 (3.14-6.06), Tukey p = <0.0001
+[S1_04] Founder vs D: OR 1.41 (1.03-1.92), Tukey p = 0.0234
 [S1_05] Founder vs MFS+: OR 1.71 (1.14-2.58), Tukey p = 0.0019
 [S1_06] Founder vs RI+: OR 1.85 (1.26-2.72), Tukey p = <0.0001
-[S1_07] A vs B: OR 0.32 (0.23-0.46), Tukey p = <0.0001
-[S1_08] A vs C: OR 1.16 (0.83-1.60), Tukey p = 0.8549
-[S1_09] A vs D: OR 1.00 (0.70-1.43), Tukey p = 1.0000
+[S1_07] A vs B: OR 1.16 (0.83-1.60), Tukey p = 0.8549
+[S1_08] A vs C: OR 1.00 (0.70-1.43), Tukey p = 1.0000
+[S1_09] A vs D: OR 0.32 (0.23-0.46), Tukey p = <0.0001
 [S1_10] A vs MFS+: OR 0.39 (0.25-0.61), Tukey p = <0.0001
 [S1_11] A vs RI+: OR 0.42 (0.28-0.64), Tukey p = <0.0001
-[S1_12] B vs C: OR 3.58 (2.45-5.23), Tukey p = <0.0001
-[S1_13] B vs D: OR 3.10 (2.07-4.65), Tukey p = <0.0001
-[S1_14] B vs MFS+: OR 1.22 (0.76-1.96), Tukey p = 0.8822
-[S1_15] B vs RI+: OR 1.32 (0.84-2.06), Tukey p = 0.5456
-[S1_16] C vs D: OR 0.87 (0.59-1.28), Tukey p = 0.9361
-[S1_17] C vs MFS+: OR 0.34 (0.21-0.54), Tukey p = <0.0001
-[S1_18] C vs RI+: OR 0.37 (0.24-0.57), Tukey p = <0.0001
-[S1_19] D vs MFS+: OR 0.39 (0.24-0.64), Tukey p = <0.0001
-[S1_20] D vs RI+: OR 0.42 (0.27-0.67), Tukey p = <0.0001
+[S1_12] B vs C: OR 0.87 (0.59-1.28), Tukey p = 0.9361
+[S1_13] B vs D: OR 0.28 (0.19-0.41), Tukey p = <0.0001
+[S1_14] B vs MFS+: OR 0.34 (0.21-0.54), Tukey p = <0.0001
+[S1_15] B vs RI+: OR 0.37 (0.24-0.57), Tukey p = <0.0001
+[S1_16] C vs D: OR 0.32 (0.22-0.48), Tukey p = <0.0001
+[S1_17] C vs MFS+: OR 0.39 (0.24-0.64), Tukey p = <0.0001
+[S1_18] C vs RI+: OR 0.42 (0.27-0.67), Tukey p = <0.0001
+[S1_19] D vs MFS+: OR 1.22 (0.76-1.96), Tukey p = 0.8822
+[S1_20] D vs RI+: OR 1.32 (0.84-2.06), Tukey p = 0.5456
 [S1_21] MFS+ vs RI+: OR 1.08 (0.64-1.82), Tukey p = 0.9995
 [A_founder_g1] generation 1: 24/149 = 16.1%
 [A_founder_g32] generation 32: 240/280 = 85.7%
@@ -1543,17 +1543,17 @@ MANUSCRIPT AND SUPPLEMENT STATISTICS
 [S3_18] A rep 1 tray 2: 398/400 = 99.5% (98.2-99.9)
 [S3_19] A rep 2 tray 2: 764/800 = 95.5% (93.8-96.7)
 [S3_20] A rep both tray all: 1513/1600 = 94.6% (93.3-95.6)
-[S3_21] B rep 1 tray 1: 395/400 = 98.8% (97.1-99.5)
-[S3_22] B rep 1 tray 2: 398/400 = 99.5% (98.2-99.9)
-[S3_23] B rep both tray all: 793/800 = 99.1% (98.2-99.6)
-[S3_24] C rep 1 tray 1: 379/400 = 94.8% (92.1-96.5)
-[S3_25] C rep 1 tray 2: 389/400 = 97.2% (95.1-98.5)
-[S3_26] C rep 2 tray 2: 764/800 = 95.5% (93.8-96.7)
-[S3_27] C rep both tray all: 1532/1600 = 95.8% (94.6-96.6)
-[S3_28] D rep 1 tray 1: 387/400 = 96.8% (94.5-98.1)
-[S3_29] D rep 1 tray 2: 381/400 = 95.2% (92.7-96.9)
-[S3_30] D rep 2 tray 2: 781/800 = 97.6% (96.3-98.5)
-[S3_31] D rep both tray all: 1549/1600 = 96.8% (95.8-97.6)
+[S3_21] B rep 1 tray 1: 379/400 = 94.8% (92.1-96.5)
+[S3_22] B rep 1 tray 2: 389/400 = 97.2% (95.1-98.5)
+[S3_23] B rep 2 tray 2: 764/800 = 95.5% (93.8-96.7)
+[S3_24] B rep both tray all: 1532/1600 = 95.8% (94.6-96.6)
+[S3_25] C rep 1 tray 1: 387/400 = 96.8% (94.5-98.1)
+[S3_26] C rep 1 tray 2: 381/400 = 95.2% (92.7-96.9)
+[S3_27] C rep 2 tray 2: 781/800 = 97.6% (96.3-98.5)
+[S3_28] C rep both tray all: 1549/1600 = 96.8% (95.8-97.6)
+[S3_29] D rep 1 tray 1: 395/400 = 98.8% (97.1-99.5)
+[S3_30] D rep 1 tray 2: 398/400 = 99.5% (98.2-99.9)
+[S3_31] D rep both tray all: 793/800 = 99.1% (98.2-99.6)
 [S3_agree] rows with a pupation day: 11418; with pupae entry = 1: 11418; both: 11418
 [D_feed_n] 1313 females in 8 cages (replicate 2)
 [D_feed_fit] R2 = 0.306; F(3,4) = 0.59, p = 0.6547; MB p = 0.7393; design x MB p = 0.2790
@@ -1594,7 +1594,7 @@ MANUSCRIPT AND SUPPLEMENT STATISTICS
 [E_n] 2394 females, 2394 deaths, 0 censored, 28 cages
 [E_sexes] records by replicate and sex (females analysed): rep1 0 F / 0 M; rep2 2394 F / 0 M
 [E_median] median female lifespan: MB- 12 d, MB+ 12 d; log-rank test stratified by replicate chi2(1) = 0.68, P = 0.4100 (cage clustering ignored; see Cox sensitivity below)
-[E_median_lines] A 12; C 11; D 11; MFS− 13; MFS+ 14; RI− 11; RI+ 12
+[E_median_lines] A 12; B 11; C 11; MFS− 13; MFS+ 14; RI− 11; RI+ 12
 [E_median_range] MB+ line median range 11-14 d
 [F_paired] fed 13.88 d vs unfed 10.75 d; paired difference +3.12 d (95% CI 2.00-4.25); t(7) = 6.55, P = 3.18e-04
 [F_n] 1313 females in 16 cages (8 matched line x cage pairs); fed cages 597 females, unfed cages 716 females
@@ -1611,9 +1611,9 @@ MANUSCRIPT AND SUPPLEMENT STATISTICS
 [S6_RI+] dev 10.86 d; pupation 97.6%; median lifespan 12 d; wing 2.974 mm
 [S6_RI−] dev 10.85 d; pupation 86.6%; median lifespan 11 d; wing 2.959 mm
 [S6_A] dev 11.25 d; pupation 94.6%; median lifespan 12 d; wing 2.853 mm
-[S6_B] dev 10.33 d; pupation 99.1%; median lifespan NA d; wing 2.987 mm
-[S6_C] dev 10.05 d; pupation 95.8%; median lifespan 11 d; wing 2.901 mm
-[S6_D] dev 10.85 d; pupation 96.8%; median lifespan 11 d; wing 3.047 mm
+[S6_B] dev 10.05 d; pupation 95.8%; median lifespan 11 d; wing 2.901 mm
+[S6_C] dev 10.85 d; pupation 96.8%; median lifespan 11 d; wing 3.047 mm
+[S6_D] dev 10.33 d; pupation 99.1%; median lifespan NA d; wing 2.987 mm
 [S6g_1] MFS+: dev 10.8 (10.74-10.86); pupation 95.6 (94.44-96.47); feeding 39.2 (34.25-44.39); median lifespan 14 (13-14); wing 3.01 (2.973-3.046)
 [S6g_2] MFS−: dev 10.5 (10.41-10.56); pupation 97.2 (96.33-97.95); feeding 49.6 (44.25-54.87); median lifespan 13 (12-13); wing 2.91 (2.865-2.960)
 [S6g_3] RI+: dev 10.9 (10.79-10.93); pupation 97.6 (96.69-98.21); feeding 56.3 (50.74-61.73); median lifespan 12 (11-12); wing 2.97 (2.949-2.999)
@@ -1686,14 +1686,14 @@ MANUSCRIPT AND SUPPLEMENT STATISTICS
 --- I. Second insectary (Table S2) ---
 [T_note] No Mbita workbook was supplied; Table S2 and the Mbita numbers in the text could not be recomputed and are carried over unchanged from the source documents.
 
-Statistics values written to /tmp/run1/out/statistics_values.csv 
+Statistics values written to /tmp/out/statistics_values.csv 
 [FIG1_plotted] 12795 mosquitoes on 87 screening occasions, generations 1 to 36 (plotted subset of Figure 1)
            line generation positive screened prevalence
  Founder colony         32      240      280       85.7
          Line A         31      125      149       83.9
-         Line B         36       25       40       62.5
-         Line C         36       21       40       52.5
-         Line D         36       18       40       45.0
+         Line B         36       21       40       52.5
+         Line C         36       18       40       45.0
+         Line D         36       25       40       62.5
            MFS+         34       39       40       97.5
             RI+         36       36       40       90.0
 

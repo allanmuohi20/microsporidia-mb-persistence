@@ -55,7 +55,7 @@ The script finds each workbook by name pattern (`Colony*`, `Fitness*`, `Crossing
 
 The `Summary` sheet of `Fitness-experiment.xlsx` holds the cage and tray totals in two blocks.
 
-- **Replicate 1 (rows 2-18).** Header in row 2: Replicate, Generation, Colony, Cage, No. of larvae, Dead larvae/missing, No. of pupae, Dark larvae, Total no. of eggs, then the sex ratio (Males, Females), the screening of live mosquitoes (Colony, Sex, Total no. screened, weak, strong, total positives, Prevalence %) and the screening of dead mosquitoes. MFS± are generation 8; RI±, Line A and Line B generation 31; Line C and Line D generation 32.
+- **Replicate 1 (rows 2-18).** Header in row 2: Replicate, Generation, Colony, Cage, No. of larvae, Dead larvae/missing, No. of pupae, Dark larvae, Total no. of eggs, then the sex ratio (Males, Females), the screening of live mosquitoes (Colony, Sex, Total no. screened, weak, strong, total positives, Prevalence %) and the screening of dead mosquitoes. MFS± are generation 8; RI±, Line A and Line D generation 31; Line B and Line C generation 32.
 - **Replicate 2 (rows 22-36).** Header in row 22: Replicate, Generation, Colony, Trays, No. of larvae, Dead larvae/missing, No. of pupae, Dark larvae, Cage, Total no. of eggs, then blood feeding (Colony, Cage, No. of BF females, Total no. of females, Blood feeding success %).
 
 The script reads the larvae set per tray and the egg counts from this sheet; everything else comes from the record-level sheets.
@@ -65,7 +65,7 @@ The script reads the larvae set per tray and the egg counts from this sheet; eve
 Three slips in `Fitness-experiment.xlsx` were corrected in the workbook itself:
 
 1. `Larval dvpt`: 1,529 larvae of the MFS+ trays (replicate 1 generation 8, replicate 2 F15) were labelled RI+; they are now MFS+.
-2. `Winglength(F1)`: the sample "Col A F32 F1" was labelled Line B; it is now Line A.
+2. `Winglength(F1)`: the sample "Col A F32 F1" was labelled Line D; it is now Line A.
 3. `Screening results`: one colony entry read "L"; it is now MFS+.
 
 ## The statistics, step by step
@@ -76,7 +76,7 @@ Each step names the question, the data used, the model, and the result from the 
 
 - **Data.** 12,555 mosquitoes from the seven MB-positive screening populations, generations 1-32 [`A_n`].
 - **Model.** Binomial GLM: `positive ~ population + generation`, with generation centred. Likelihood-ratio (Type II) tests for each term; adjusted prevalences from `emmeans`; all 21 population pairs with Tukey adjustment.
-- **Result.** Odds of infection rose 8% per generation, OR 1.08 (1.075-1.087), chi2(1) = 850.5, p < 0.001 [`A_gen_slope`, `A_gen_LR`]. Founder-colony prevalence went from 24/149 (16.1%) at generation 1 to 240/280 (85.7%) at generation 32 [`A_founder_g1`, `A_founder_g32`]. Adjusted prevalence: founder colony 67.0%, Line A 31.8%, Line B 59.1%, Line C 28.8%, Line D 31.8%, MFS+ 54.3%, RI+ 52.4% [`A_adj_prev`]; pairwise contrasts are in Table S1 [`S1_01` to `S1_21`].
+- **Result.** Odds of infection rose 8% per generation, OR 1.08 (1.075-1.087), chi2(1) = 850.5, p < 0.001 [`A_gen_slope`, `A_gen_LR`]. Founder-colony prevalence went from 24/149 (16.1%) at generation 1 to 240/280 (85.7%) at generation 32 [`A_founder_g1`, `A_founder_g32`]. Adjusted prevalence: founder colony 67.0%, Line A 31.8%, Line B 28.8%, Line C 31.8%, Line D 59.1%, MFS+ 54.3%, RI+ 52.4% [`A_adj_prev`]; pairwise contrasts are in Table S1 [`S1_01` to `S1_21`].
 - **Sex.** In the founder colony males were less often infected than females, OR 0.70 (0.64-0.76), adjusting for generation [`A_sex_OR_factor`]; females were higher in 23 of 27 generations, exact binomial p < 0.001 [`A_sex_sign`].
 
 ### Step 2. Does infection intensity rise and then level off? (Fig. 2B)
@@ -148,7 +148,7 @@ Each step names the question, the data used, the model, and the result from the 
 ## Known limits
 
 - Table S2 (second insectary) comes from a workbook not included here; its values are carried over from the source documents.
-- Adult mortality was recorded for replicate 2 only, females only, and has no Line B records.
+- Adult mortality was recorded for replicate 2 only, females only, and has no Line D records.
 
 ## Licence and contact
 
