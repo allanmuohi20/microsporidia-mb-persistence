@@ -1297,7 +1297,7 @@ mq2 <- mating_density %>% group_by(mating) %>% summarise(med = median(intensity)
 emit("M_medians_pooled", "median relative quantity pooled over sex: %s", paste(sprintf("%s %.1f", mq2$mating, mq2$med), collapse = "; "))
 
 # ---- I. Mbita insectary (Table S2) ----
-cat("\n--- I. Second insectary (Table S2) ---\n")
+cat("\n--- I. Third insectary, Mbita (Table S2) ---\n")
 mb_file <- list.files(DATA_DIR, pattern = "mbita", ignore.case = TRUE, full.names = TRUE)
 if (length(mb_file)) {
   emit("T_note", "Mbita workbook found (%s); Table S2 is recomputed below.", basename(mb_file[1]))

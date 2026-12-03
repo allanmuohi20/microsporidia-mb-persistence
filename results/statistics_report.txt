@@ -1683,7 +1683,7 @@ MANUSCRIPT AND SUPPLEMENT STATISTICS
 [M_medians] median relative quantity: unmated female 8.0; unmated male 4.7; mated female 3.2; mated male 4.5
 [M_medians_pooled] median relative quantity pooled over sex: unmated 6.6; mated 3.5
 
---- I. Second insectary (Table S2) ---
+--- I. Third insectary, Mbita (Table S2) ---
 [T_note] No Mbita workbook was supplied; Table S2 and the Mbita numbers in the text could not be recomputed and are carried over unchanged from the source documents.
 
 Statistics values written to /tmp/out/statistics_values.csv 

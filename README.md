@@ -147,7 +147,7 @@ Each step names the question, the data used, the model, and the result from the 
 
 ## Known limits
 
-- Table S2 (second insectary) comes from a workbook not included here; its values are carried over from the source documents.
+- Table S2 (third insectary, Mbita) comes from a workbook not included here; its values are carried over from the source documents.
 - Adult mortality was recorded for replicate 2 only, females only, and has no Line D records.
 
 ## Licence and contact
