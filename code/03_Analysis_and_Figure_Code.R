@@ -1693,7 +1693,7 @@ local({
     scale_x_continuous(limits = c(-5, 4)) +
     labs(title = "(D) Distribution of infection intensity",
          x = expression(bold(log[10](MB~intensity))),
-         y = "Density of mosquitoes") +
+         y = "Intensity of mosquitoes") +
     base_theme
 
   fig <- (pA | pB) / (pC | pD) +
@@ -2297,7 +2297,7 @@ local({
     scale_y_continuous(breaks = -(seq_along(GP) - 1), labels = GP,
                        limits = c(-3.5, .5)) +
     coord_cartesian(xlim = c(-55, 62)) +
-    labs(y = NULL, title = "(B) Grandparents  (F24)",
+    labs(y = NULL, title = "(B) Grandparents  (G24)",
          x = "Effect on the grandchild being infected\n(percentage points, 95% CI)") +
     theme_fig4() + theme(axis.text.y = element_text(size = 8))
 
@@ -2329,7 +2329,7 @@ local({
                                   "probability the\nfather was infected"),
                        limits = c(-1.5, .5)) +
     coord_cartesian(xlim = c(-.45, .45)) +
-    labs(y = NULL, title = "(C) Parental effect  (F24)",
+    labs(y = NULL, title = "(C) Parental effect  (G24)",
          x = "Correlation with the offspring being infected\n(Pearson r, 95% CI)") +
     theme_fig4() + theme(axis.text.y = element_text(size = 8))
 
